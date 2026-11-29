@@ -63,7 +63,7 @@ Route Handlers ──> Neon/PostgreSQL
 
 1. 认证迁移已完成首轮：管理页面、投喂详情页和回复 API 使用 Cookie session；仍需补接口契约测试。
 2. 公开 DTO 首轮已收敛：匿名列表、数字详情、投喂者资料和合并列表使用 `lib/public-donation.ts` 显式投影。
-3. 数据访问双入口：`lib/db.ts` 与 Route Handler 内直接 Neon SQL。
+3. 数据访问仍有双入口：大多数投喂/配置操作走 `lib/db.ts`；迁移 endpoint 等历史 Route Handler 仍可能直连 Neon SQL。投喂详情和回复已收敛到 `lib/db.ts`。
 4. 邮件链路已首轮收敛：模板渲染与 transport 只有 `lib/email-template.ts` / `lib/email.ts`；管理员 API 仍需确认外部调用契约。
 5. 配置 schema/事务缺失：服务端仅校验 object，批量更新可部分成功；payment_methods 历史 JSONB 兼容 normalize 仍待单独治理。
 6. 构建门禁已恢复：R1 修复 Recharts formatter 类型错误并移除 `ignoreBuildErrors`；构建仍依赖环境变量和可访问数据库配置。

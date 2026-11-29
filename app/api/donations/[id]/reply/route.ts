@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
 import { getSession } from '@/lib/auth';
+import { updateDonationReply } from '@/lib/db';
 
 export async function POST(
     request: NextRequest,
@@ -18,21 +18,11 @@ export async function POST(
             return NextResponse.json({ error: 'Content is required' }, { status: 400 });
         }
 
-        const sql = neon(process.env.DATABASE_URL!);
+        const donation = await updateDonationReply(params.id, content);
 
-        // Update donation with reply
-        const data = await sql`
-      UPDATE donations
-      SET reply_content = ${content}, reply_at = NOW()
-      WHERE id = ${params.id}
-      RETURNING id, user_name, user_email, user_message, amount, reply_content, reply_at
-    `;
-
-        if (!data.length) {
+        if (!donation) {
             return NextResponse.json({ error: 'Donation not found' }, { status: 404 });
         }
-
-        const donation = data[0];
 
         // Send email notification
         if (donation.user_email) {

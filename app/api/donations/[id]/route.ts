@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { neon } from '@neondatabase/serverless';
 import { getSession } from '@/lib/auth';
-import { getDonations } from '@/lib/db';
+import { getDonationById, getDonations } from '@/lib/db';
 import { mergeDonors, Donation } from '@/lib/donor-utils';
 import { toPublicDonationDetail, toPublicDonorProfile } from '@/lib/public-donation';
 
@@ -14,14 +13,9 @@ export async function GET(
 
         // Case 1: Numeric ID - fetch single donation
         if (/^\d+$/.test(id)) {
-            const sql = neon(process.env.DATABASE_URL!);
-            const data = await sql`
-                SELECT id, user_name, user_email, user_url, user_message, amount,
-                       payment_method, status, created_at, reply_content, reply_at
-                FROM donations WHERE id = ${id}
-            `;
+            const rawDonation = await getDonationById(id);
 
-            if (!data.length) {
+            if (!rawDonation) {
                 return NextResponse.json(
                     { success: false, error: 'Donation not found' },
                     { status: 404 }
@@ -29,7 +23,6 @@ export async function GET(
             }
 
             const isAdmin = Boolean(await getSession());
-            const rawDonation = data[0];
             const donation: Donation = {
                 id: rawDonation.id,
                 user_name: rawDonation.user_name,

@@ -3,6 +3,36 @@ import { unstable_cache } from 'next/cache';
 
 const sql = neon(process.env.DATABASE_URL!);
 
+export async function getDonationById(id: number | string) {
+  try {
+    const data = await sql`
+      SELECT id, user_name, user_email, user_url, user_message, amount,
+             payment_method, status, created_at, reply_content, reply_at
+      FROM donations
+      WHERE id = ${id}
+    `;
+    return data[0] || null;
+  } catch (error) {
+    console.error('[投喂小站] Database error in getDonationById:', error);
+    throw error;
+  }
+}
+
+export async function updateDonationReply(id: number | string, content: string) {
+  try {
+    const data = await sql`
+      UPDATE donations
+      SET reply_content = ${content}, reply_at = NOW()
+      WHERE id = ${id}
+      RETURNING id, user_name, user_email, user_message, amount, reply_content, reply_at
+    `;
+    return data[0] || null;
+  } catch (error) {
+    console.error('[投喂小站] Database error in updateDonationReply:', error);
+    throw error;
+  }
+}
+
 export async function getDonations(status?: string) {
   try {
     if (status) {

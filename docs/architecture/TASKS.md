@@ -10,7 +10,7 @@
 - [x] **R3 建立测试入口**：声明 `tsx` runner，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；分析计算纯逻辑已从 Route Handler 下沉到 `lib/analytics.ts`。
 - [x] **R4 恢复类型门禁**：修正 Recharts tooltip formatter 参数类型；移除 `next.config.mjs` 的 `ignoreBuildErrors`；`pnpm lint` 已通过，生产构建已用隔离占位环境变量验证。
 - [x] **R5 单一包管理器**：确认仓库规范后统一为 pnpm，移除失真的 `package-lock.json`；校准 Next 16、README/SETUP 管理配置 PUT 方法；设置 Node 20.9+ 与 pnpm 10.23 版本约束。
-- [ ] **R6 数据访问边界**：将详情、回复、迁移 Route Handler 的直连 SQL 迁到稳定数据访问模块；保持既有响应合同并逐端点测试。
+- [x] **R6 数据访问边界（首轮）**：投喂详情查询和回复更新已迁入 `lib/db.ts`，Route Handler 不再直连 Neon；保持匿名 DTO、session、回复邮件和 HTTP 响应合同。迁移 endpoint 等历史直连路径留待单独核验。
 - [x] **R6a 支付方式共享契约**：新增 `lib/payment-methods.ts`，validation、配置类型和页面共享 canonical values/颜色/fallback；保留 analytics“微信支付”与列表“微信”的现有展示语义，不改数据库 schema。
 - [ ] **R7 配置权威定义**：使用服务端 schema 校验配置 patch、拒绝未知 key；为批量更新建立原子写入策略和一致性测试；处理实例内缓存实际约束；补 payment_methods 旧字符串数组 normalize。
 - [ ] **R8 错误可观测性**：明确数据库错误不伪装成空列表/零统计/默认配置的行为；按用户可见/内部日志职责统一错误处理，补测试。

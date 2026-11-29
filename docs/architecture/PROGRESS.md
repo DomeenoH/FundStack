@@ -29,6 +29,7 @@
 - 邮件业务通知移除服务端自 HTTP 回环，固定三种模板，模板变量 HTML 转义；`lib/email-service.ts` 已删除，管理员邮件 API 改为 session 保护。
 - 分析计算逻辑已下沉至 `lib/analytics.ts`，Route Handler 仅保留 HTTP/数据库适配。
 - 支付方式 canonical value、颜色和未知值 fallback 已集中到 `lib/payment-methods.ts`；validation、配置类型及各页面复用，未修改数据库 schema 或历史 JSONB 结构。
+- 投喂详情和回复更新已从 Route Handler 直连 SQL 收敛到 `lib/db.ts`；迁移 endpoint 等历史直连路径未在本批次改动。
 
 ## 执行原则
 
