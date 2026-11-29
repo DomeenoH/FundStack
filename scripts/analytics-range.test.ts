@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import dotenv from 'dotenv';
 
+import { buildAnalyticsFromDonations } from '../lib/analytics';
 import type { Donation } from '../lib/donor-utils';
 
 for (const file of ['.env', '.env.local']) {
@@ -61,15 +62,7 @@ const FIXTURE_DONATIONS: Donation[] = [
   },
 ];
 
-test('analytics range applies to summary, breakdowns, and ranking together', async () => {
-  const routeModule = (await import('../app/api/analytics/route')) as Record<string, any>;
-  const buildAnalyticsFromDonations =
-    routeModule.buildAnalyticsFromDonations ??
-    routeModule.default?.buildAnalyticsFromDonations ??
-    routeModule['module.exports']?.buildAnalyticsFromDonations;
-
-  assert.equal(typeof buildAnalyticsFromDonations, 'function');
-
+test('analytics range applies to summary, breakdowns, and ranking together', () => {
   const allAnalytics = buildAnalyticsFromDonations(FIXTURE_DONATIONS, {
     range: 'all',
     now: NOW,
