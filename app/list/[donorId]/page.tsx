@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2, User, Calendar, CreditCard } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { fetchJson } from '@/lib/api';
-import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
+import { getPaymentMethodColor, getPaymentMethodShortLabel } from '@/lib/payment-methods';
 
 interface DonationHistoryItem {
     id: number;
@@ -166,7 +166,7 @@ export default function DonorDetailPage() {
                                             <div className="flex items-center gap-2">
                                                 <CreditCard className="w-4 h-4 text-gray-400" />
                                                 <span className={getPaymentMethodColor(item.payment_method)}>
-                                                    {getPaymentMethodLabel(item.payment_method)}
+                                                    {getPaymentMethodShortLabel(item.payment_method)}
                                                 </span>
                                             </div>
                                         </td>

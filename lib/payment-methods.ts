@@ -9,6 +9,13 @@ export const PAYMENT_METHOD_LABELS: Record<PaymentMethodValue, string> = {
   other: '其他',
 };
 
+export const PAYMENT_METHOD_SHORT_LABELS: Record<PaymentMethodValue, string> = {
+  wechat: '微信',
+  alipay: '支付宝',
+  qq: 'QQ支付',
+  other: '其他',
+};
+
 export const PAYMENT_METHOD_COLORS: Record<PaymentMethodValue, string> = {
   wechat: 'text-green-600',
   alipay: 'text-blue-600',
@@ -29,6 +36,10 @@ export function isPaymentMethodValue(value: unknown): value is PaymentMethodValu
 
 export function getPaymentMethodLabel(value: string, fallback = value): string {
   return isPaymentMethodValue(value) ? PAYMENT_METHOD_LABELS[value] : fallback;
+}
+
+export function getPaymentMethodShortLabel(value: string, fallback = value): string {
+  return isPaymentMethodValue(value) ? PAYMENT_METHOD_SHORT_LABELS[value] : fallback;
 }
 
 export function getPaymentMethodColor(value: string, fallback = 'text-gray-600'): string {

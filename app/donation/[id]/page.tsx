@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { fetchJson } from '@/lib/api';
 import { motion } from 'framer-motion';
-import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
+import { getPaymentMethodColor, getPaymentMethodShortLabel } from '@/lib/payment-methods';
 
 interface DonationDetail {
     id: number;
@@ -159,7 +159,7 @@ export default function DonationDetailPage() {
                                 <p className="text-3xl font-bold text-gray-900">¥{Number(donation.amount).toFixed(2)}</p>
                                 <div className="flex items-center justify-end gap-1.5 mt-1">
                                     <span className={`text-sm font-medium ${getPaymentMethodColor(donation.payment_method)}`}>
-                                        {getPaymentMethodLabel(donation.payment_method)}
+                                        {getPaymentMethodShortLabel(donation.payment_method)}
                                     </span>
                                 </div>
                             </div>

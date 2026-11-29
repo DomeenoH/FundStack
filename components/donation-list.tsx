@@ -9,7 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { fetchJson } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
+import { getPaymentMethodColor, getPaymentMethodShortLabel } from '@/lib/payment-methods';
 
 interface Donation {
   id: number | string;
@@ -448,7 +448,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                             )}
                             <div className="flex items-center justify-between text-xs text-gray-400">
                               <span className={cn("font-medium", getPaymentMethodColor(donation.payment_method))}>
-                                {getPaymentMethodLabel(donation.payment_method)}
+                                {getPaymentMethodShortLabel(donation.payment_method)}
                               </span>
                               {donation.reply_content && (
                                 <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">

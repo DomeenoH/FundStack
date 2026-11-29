@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
-import { getPaymentMethodLabel } from '@/lib/payment-methods';
+import { getPaymentMethodShortLabel } from '@/lib/payment-methods';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 
@@ -511,7 +511,7 @@ export default function AdminPage() {
                           <div className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
                             {donation.user_email || '无邮箱'}
                             <span className="w-1 h-1 rounded-full bg-gray-300 mx-1" />
-                            {getPaymentMethodLabel(donation.payment_method)}
+                            {getPaymentMethodShortLabel(donation.payment_method)}
                           </div>
                           <div className="text-xs text-gray-400 mt-0.5">
                             {new Date(donation.created_at).toLocaleString('zh-CN')}
