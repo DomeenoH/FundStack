@@ -9,7 +9,7 @@
 - [x] **R2 邮件发送入口收敛**：业务通知改为直接读取服务端配置并调用统一 Nodemailer transport；模板名固定为三种通知模板，输入校验和 session 鉴权加到 `/api/email/send`；移除自 HTTP 回环与未引用 `lib/email-service.ts`，模板值做 HTML 转义并补投影/渲染测试。
 - [x] **R3 建立测试入口**：声明 `tsx` runner，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；分析计算纯逻辑已从 Route Handler 下沉到 `lib/analytics.ts`。
 - [x] **R4 恢复类型门禁**：修正 Recharts tooltip formatter 参数类型；移除 `next.config.mjs` 的 `ignoreBuildErrors`；`pnpm lint` 已通过，生产构建已用隔离占位环境变量验证。
-- [ ] **R5 单一包管理器**：确认仓库规范后统一锁文件，校准 Next 版本和 README/部署文档；设置 Node/pnpm 版本约束。
+- [x] **R5 单一包管理器**：确认仓库规范后统一为 pnpm，移除失真的 `package-lock.json`；校准 Next 16、README/SETUP 管理配置 PUT 方法；设置 Node 20.9+ 与 pnpm 10.23 版本约束。
 - [ ] **R6 数据访问边界**：将详情、回复、迁移 Route Handler 的直连 SQL 迁到稳定数据访问模块；保持既有响应合同并逐端点测试。
 - [ ] **R7 配置权威定义**：使用服务端 schema 校验配置 patch、拒绝未知 key；为批量更新建立原子写入策略和一致性测试；处理实例内缓存实际约束。
 - [ ] **R8 错误可观测性**：明确数据库错误不伪装成空列表/零统计/默认配置的行为；按用户可见/内部日志职责统一错误处理，补测试。

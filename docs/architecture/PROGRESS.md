@@ -23,6 +23,7 @@
 - 当前 `pnpm lint` 通过；`pnpm test` 共 11 项通过，覆盖分析、匿名 DTO、公开配置投影和邮件模板渲染。
 - 无环境变量构建提示必须提供数据库及 JWT 配置；以本地占位值运行后生产构建通过。静态生成时占位数据库连接产生预期 `ECONNREFUSED` 日志，未连接真实数据库。
 - `node_modules` 仅在治理 worktree，未写入主工作树。
+- 包管理合同已收敛为 pnpm：移除项目名/依赖/Next 版本均漂移的 `package-lock.json`；补 `package.json` engines 与 `.nvmrc`（Node 20.9+、pnpm 10.23）。README/SETUP 中的 Next 版本和管理配置 PUT 方法已校准。
 - 匿名投喂 DTO 迁移：列表、详情与投喂者详情改为显式投影；前端头像 URL 与脱敏联系方式由服务端生成，UI 展示保持原契约。
 - 公开配置改为显式 allowlist 投影；`email_config`、SMTP/API 凭据与未知字段不进入 `/api/config` 或 `SiteNav`。
 - 邮件业务通知移除服务端自 HTTP 回环，固定三种模板，模板变量 HTML 转义；`lib/email-service.ts` 已删除，管理员邮件 API 改为 session 保护。

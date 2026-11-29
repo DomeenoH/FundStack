@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- Node.js 18+ 
+- Node.js 20.9+ (the repository provides `.nvmrc`)
 - PostgreSQL database (or Neon)
 - pnpm package manager
 

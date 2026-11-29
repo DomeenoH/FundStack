@@ -12,7 +12,7 @@ FundStack 是 Next.js 单体式投喂/赞助记录站点，采用“用户提交
 - Neon Serverless PostgreSQL；数据库结构与历史变更位于 `scripts/*.sql`，部署说明要求人工运行 SQL。
 - Vercel/Neon 为文档推荐部署目标；实际生产环境配置、流量、schema 和 CI 状态未验证。
 - `next.config.mjs` 已恢复构建期 TypeScript 门禁；当前 `lint` 运行 `tsc --noEmit`，`test` 运行 `tsx --test scripts/*.test.ts`。
-- 仓库同时跟踪 `pnpm-lock.yaml` 和 `package-lock.json`；Next 版本分别为 16.0.10 和 16.0.3。
+- 依赖合同以 `pnpm-lock.yaml`、`packageManager: pnpm@10.23.0`、Node `20.9+`（`.nvmrc`）为准；失真的 `package-lock.json` 已移除。
 
 ## 模块与依赖方向
 
@@ -68,9 +68,9 @@ Route Handlers ──> Neon/PostgreSQL
 5. 配置 schema/事务缺失：服务端仅校验 object，批量更新可部分成功。
 6. 构建门禁已恢复：R1 修复 Recharts formatter 类型错误并移除 `ignoreBuildErrors`；构建仍依赖环境变量和可访问数据库配置。
 7. 测试基础已建立：`tsx` 已声明，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；接口级认证测试仍待补。
-8. 依赖清单并存：npm 与 pnpm lockfile 漂移。
+8. 包管理合同已收敛：仅保留 pnpm lockfile，Node/pnpm 版本约束写入 `package.json` 与 `.nvmrc`。
 9. 数据库迁移权威来源不唯一：初始 SQL、增量 SQL、手动脚本和受保护的 GET migrate endpoint 并存。
-10. API 文档与实现漂移：配置 API 文档写 PATCH，代码实现 PUT；部分端点未写入 README。
+10. API 文档仍需持续校准：管理配置已同步为 PUT；部分端点和响应字段仍未写入 README。
 11. 数据与缓存：分析全表读取；配置使用实例内缓存，统计缓存 60 秒。
 12. 安全相关待治理：客户端拼图验证码没有服务端 token 验证；CORS 通配符与 credentials 同时设置；邮件管理员 API 的外部使用契约仍待 D5 确认。
 

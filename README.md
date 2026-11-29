@@ -6,7 +6,7 @@
 
 **FundStack** 是一套生产级、高性能的自托管赞助管理解决方案。
 
-基于最新的 Next.js 19 架构重构,原生支持 Serverless 部署。它集成了实时数据分析、多渠道支付管理(微信/支付宝/QQ)、自动化邮件通知以及高强度的安全防护。专为那些希望完全掌控数据、拒绝平台抽成的开发者和创作者设计。
+基于 Next.js 16 App Router 架构，原生支持 Serverless 部署。它集成了实时数据分析、多渠道支付管理(微信/支付宝/QQ)、自动化邮件通知以及高强度的安全防护。专为那些希望完全掌控数据、拒绝平台抽成的开发者和创作者设计。
 
 ## 🚀 为什么选择 FundStack?
 
@@ -79,7 +79,7 @@
 ## 📦 快速开始
 
 ### 前置要求
-- Node.js 18+ 
+- Node.js 20.9+（见 `.nvmrc`）
 - PostgreSQL数据库或Neon账户
 - 邮件服务API密钥（可选，用于通知）
 
@@ -184,7 +184,7 @@ GET  /api/config           # 获取站点配置
 GET   /api/admin/donations      # 列出所有赞助
 PATCH /api/admin/donations      # 更新赞助状态
 GET   /api/admin/config         # 获取当前配置
-PATCH /api/admin/config         # 更新站点配置
+PUT   /api/admin/config         # 更新站点配置
 ```
 
 ## 🎯 主要改进

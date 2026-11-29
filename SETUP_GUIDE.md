@@ -4,7 +4,7 @@
 
 ## 前置要求
 
-- Node.js 18+ 
+- Node.js 20.9+（仓库提供 `.nvmrc`）
 - PostgreSQL数据库（或Neon账户）
 - pnpm包管理器
 

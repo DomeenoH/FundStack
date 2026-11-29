@@ -4,7 +4,7 @@
 
 [English](README_EN.md) | [简体中文](README.md)
 
-**FundStack** is a production-ready, high-performance self-hosted sponsorship solution. Rebuilt on the Next.js 19 architecture with native Serverless support, it features real-time analytics, multi-channel payment management, automated notifications, and robust security. Designed for developers who demand full data ownership.
+**FundStack** is a production-ready, high-performance self-hosted sponsorship solution. Built on the Next.js 16 App Router architecture with native Serverless support, it features real-time analytics, multi-channel payment management, automated notifications, and robust security. Designed for developers who demand full data ownership.
 
 ## 🚀 Why FundStack?
 
@@ -77,7 +77,7 @@ When a supporter submits a donation:
 ## 📦 Quick Start
 
 ### Prerequisites
-- Node.js 18+ 
+- Node.js 20.9+ (see `.nvmrc`)
 - PostgreSQL database or Neon account
 - Email service API key (optional, for notifications)
 
@@ -182,7 +182,7 @@ GET  /api/config           # Get site configuration
 GET   /api/admin/donations      # List all donations
 PATCH /api/admin/donations      # Update donation status
 GET   /api/admin/config         # Get current configuration
-PATCH /api/admin/config         # Update site configuration
+PUT   /api/admin/config         # Update site configuration
 ```
 
 ## 🎯 Key Improvements
