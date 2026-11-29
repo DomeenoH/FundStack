@@ -9,6 +9,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { fetchJson } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
 
 interface Donation {
   id: number | string;
@@ -32,20 +33,6 @@ interface Stats {
   confirmed_amount: number | string;
   average_donation: number | string;
 }
-
-const PAYMENT_METHOD_COLORS = {
-  wechat: 'text-green-600',
-  alipay: 'text-blue-600',
-  qq: 'text-red-600',
-  other: 'text-gray-600',
-};
-
-const PAYMENT_METHOD_LABELS = {
-  wechat: '微信',
-  alipay: '支付宝',
-  qq: 'QQ支付',
-  other: '其他',
-};
 
 const STATUS_BADGE_STYLES = {
   pending: 'bg-yellow-100 text-yellow-800',
@@ -460,8 +447,8 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                               </div>
                             )}
                             <div className="flex items-center justify-between text-xs text-gray-400">
-                              <span className={cn("font-medium", PAYMENT_METHOD_COLORS[donation.payment_method as keyof typeof PAYMENT_METHOD_COLORS])}>
-                                {PAYMENT_METHOD_LABELS[donation.payment_method as keyof typeof PAYMENT_METHOD_LABELS]}
+                              <span className={cn("font-medium", getPaymentMethodColor(donation.payment_method))}>
+                                {getPaymentMethodLabel(donation.payment_method)}
                               </span>
                               {donation.reply_content && (
                                 <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">

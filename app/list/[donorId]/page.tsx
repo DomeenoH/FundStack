@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2, User, Calendar, CreditCard } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { fetchJson } from '@/lib/api';
+import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
 
 interface DonationHistoryItem {
     id: number;
@@ -30,20 +31,6 @@ interface DonorDetails {
     donation_count: number;
     last_donation_at: string;
 }
-
-const PAYMENT_METHOD_LABELS = {
-    wechat: '微信',
-    alipay: '支付宝',
-    qq: 'QQ支付',
-    other: '其他',
-};
-
-const PAYMENT_METHOD_COLORS = {
-    wechat: 'text-green-600',
-    alipay: 'text-blue-600',
-    qq: 'text-red-600',
-    other: 'text-gray-600',
-};
 
 export default function DonorDetailPage() {
     const params = useParams();
@@ -178,8 +165,8 @@ export default function DonorDetailPage() {
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-2">
                                                 <CreditCard className="w-4 h-4 text-gray-400" />
-                                                <span className={PAYMENT_METHOD_COLORS[item.payment_method as keyof typeof PAYMENT_METHOD_COLORS]}>
-                                                    {PAYMENT_METHOD_LABELS[item.payment_method as keyof typeof PAYMENT_METHOD_LABELS] || item.payment_method}
+                                                <span className={getPaymentMethodColor(item.payment_method)}>
+                                                    {getPaymentMethodLabel(item.payment_method)}
                                                 </span>
                                             </div>
                                         </td>

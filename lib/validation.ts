@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PAYMENT_METHOD_VALUES } from './payment-methods';
 
 export const donationSchema = z.object({
   user_name: z.string()
@@ -27,7 +28,7 @@ export const donationSchema = z.object({
   amount: z.number({ invalid_type_error: '请输入有效的金额' })
     .min(0.01, '金额范围为 0.01 - 99999.99')
     .max(99999.99, '金额范围为 0.01 - 99999.99'),
-  payment_method: z.enum(['wechat', 'alipay', 'qq', 'other'], {
+  payment_method: z.enum(PAYMENT_METHOD_VALUES, {
     errorMap: () => ({ message: '请选择有效的支付方式' }),
   }),
 });

@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/dialog";
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { getPaymentMethodLabel } from '@/lib/payment-methods';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 
@@ -36,13 +37,6 @@ interface AdminDonation {
   reply_content?: string;
   reply_at?: string;
 }
-
-const PAYMENT_METHOD_LABELS = {
-  wechat: '微信',
-  alipay: '支付宝',
-  qq: 'QQ支付',
-  other: '其他',
-};
 
 export default function AdminPage() {
   const [donations, setDonations] = useState<AdminDonation[]>([]);
@@ -517,7 +511,7 @@ export default function AdminPage() {
                           <div className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
                             {donation.user_email || '无邮箱'}
                             <span className="w-1 h-1 rounded-full bg-gray-300 mx-1" />
-                            {PAYMENT_METHOD_LABELS[donation.payment_method as keyof typeof PAYMENT_METHOD_LABELS] || donation.payment_method}
+                            {getPaymentMethodLabel(donation.payment_method)}
                           </div>
                           <div className="text-xs text-gray-400 mt-0.5">
                             {new Date(donation.created_at).toLocaleString('zh-CN')}

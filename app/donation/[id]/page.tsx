@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { fetchJson } from '@/lib/api';
 import { motion } from 'framer-motion';
+import { getPaymentMethodColor, getPaymentMethodLabel } from '@/lib/payment-methods';
 
 interface DonationDetail {
     id: number;
@@ -23,20 +24,6 @@ interface DonationDetail {
     reply_content?: string;
     reply_at?: string;
 }
-
-const PAYMENT_METHOD_LABELS: Record<string, string> = {
-    wechat: '微信',
-    alipay: '支付宝',
-    qq: 'QQ支付',
-    other: '其他',
-};
-
-const PAYMENT_METHOD_COLORS: Record<string, string> = {
-    wechat: 'text-green-600',
-    alipay: 'text-blue-600',
-    qq: 'text-red-600',
-    other: 'text-gray-600',
-};
 
 export default function DonationDetailPage() {
     const params = useParams();
@@ -171,8 +158,8 @@ export default function DonationDetailPage() {
                             <div className="text-right">
                                 <p className="text-3xl font-bold text-gray-900">¥{Number(donation.amount).toFixed(2)}</p>
                                 <div className="flex items-center justify-end gap-1.5 mt-1">
-                                    <span className={`text-sm font-medium ${PAYMENT_METHOD_COLORS[donation.payment_method]}`}>
-                                        {PAYMENT_METHOD_LABELS[donation.payment_method]}
+                                    <span className={`text-sm font-medium ${getPaymentMethodColor(donation.payment_method)}`}>
+                                        {getPaymentMethodLabel(donation.payment_method)}
                                     </span>
                                 </div>
                             </div>

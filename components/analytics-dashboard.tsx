@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Loader2, TrendingUp, Users, DollarSign, Clock } from 'lucide-react';
+import { getPaymentMethodChartColor, getPaymentMethodLabel } from '@/lib/payment-methods';
 import {
   XAxis,
   YAxis,
@@ -57,29 +58,8 @@ const RANGE_OPTIONS: Array<{ value: AnalyticsRangeKey; label: string }> = [
   { value: 'all', label: '全部时间' },
 ];
 
-const PAYMENT_COLORS: Record<string, string> = {
-  wechat: '#09BB07',
-  微信支付: '#09BB07',
-  alipay: '#1677FF',
-  支付宝: '#1677FF',
-  qq: '#12B7F5',
-  QQ支付: '#12B7F5',
-  other: '#8B8B8B',
-  其他: '#8B8B8B',
-};
-
-const PAYMENT_LABELS: Record<string, string> = {
-  wechat: '微信支付',
-  alipay: '支付宝',
-  qq: 'QQ支付',
-  other: '其他',
-};
-
 const getPaymentColor = (method: string): string =>
-  PAYMENT_COLORS[method] || PAYMENT_COLORS[method.toLowerCase()] || '#8884d8';
-
-const getPaymentLabel = (method: string): string =>
-  PAYMENT_LABELS[method] || PAYMENT_LABELS[method.toLowerCase()] || method;
+  getPaymentMethodChartColor(method);
 
 export function AnalyticsDashboard() {
   const [analytics, setAnalytics] = useState<Analytics | null>(null);
@@ -139,7 +119,7 @@ export function AnalyticsDashboard() {
   }
 
   const paymentData = Object.entries(analytics.payment_methods).map(([name, data]) => ({
-    name: getPaymentLabel(name),
+    name: getPaymentMethodLabel(name),
     value: data.amount,
     count: data.count,
     color: getPaymentColor(name),
@@ -484,7 +464,7 @@ export function AnalyticsDashboard() {
                   style={{ borderColor: `${getPaymentColor(method)}40` }}
                 >
                   <p className="mb-1 text-xs font-medium" style={{ color: getPaymentColor(method) }}>
-                    {getPaymentLabel(method)}
+                    {getPaymentMethodLabel(method)}
                   </p>
                   <p className="text-lg font-bold">¥{data.amount.toFixed(0)}</p>
                   <p className="mt-1 text-xs text-gray-500">{data.count} 笔</p>

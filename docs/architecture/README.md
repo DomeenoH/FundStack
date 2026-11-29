@@ -19,7 +19,7 @@ FundStack 是 Next.js 单体式投喂/赞助记录站点，采用“用户提交
 ```text
 app/** 页面与 Route Handlers
   ├─ components/** React UI 与交互
-  ├─ lib/config-shared.ts 配置类型、默认值、共享枚举
+  ├─ lib/config-shared.ts 配置类型、默认值；lib/payment-methods.ts 支付方式 canonical value/颜色/fallback
   ├─ lib/validation.ts 投喂输入 schema
   ├─ lib/auth.ts + lib/jwt.ts Cookie session/JWT
   ├─ lib/db.ts Neon SQL、投喂/配置/统计访问
@@ -44,9 +44,9 @@ Route Handlers ──> Neon/PostgreSQL
 |---|---|---|
 | 投喂记录及审核状态 | PostgreSQL `donations` 表；schema 在 `scripts/init-database.sql` 与后续 SQL | 详情、回复和迁移 API 存在 Route Handler 直连 SQL |
 | 投喂者 | 无持久化 donor 实体；`lib/donor-utils.ts` 按姓名/邮箱从 donation 动态合并 | 更改匹配规则会影响列表、历史、分析 |
-| 站点配置 | `site_config` 表 + `lib/config-shared.ts` 的 `SiteConfig`/`DEFAULT_CONFIG` | `lib/config.ts` 进程内缓存 60 秒；配置写入 Promise.all 非事务 |
+| 站点配置 | `site_config` 表 + `lib/config-shared.ts` 的 `SiteConfig`/`DEFAULT_CONFIG` | `lib/config.ts` 进程内缓存 60 秒；配置写入 Promise.all 非事务；支付 value 与 validation 共用 `lib/payment-methods.ts` |
 | 管理员身份 | `session` HttpOnly Cookie，签名/校验位于 `lib/jwt.ts`、`lib/auth.ts` | R0 已将管理页、详情页和回复接口迁移到 session；待继续补认证回归测试和统一管理 API 约束 |
-| 分析范围 | `app/api/analytics/route.ts` | 计算逻辑与 HTTP 入口同文件；现有测试已接入 `pnpm test`，后续可独立下沉纯领域模块 |
+| 分析范围 | `lib/analytics.ts` + `app/api/analytics/route.ts` | 计算逻辑已与 HTTP 入口分离，测试直接依赖纯模块 |
 | 邮件发送 | `lib/email-template.ts` + `lib/email.ts` | 业务通知直接读取服务端配置并发送；`/api/email/send` 仅作为 session 保护的管理员适配层；无调用方的 `lib/email-service.ts` 已移除 |
 | 公开数据 | `lib/public-donation.ts` 中的显式匿名 DTO 投影 | 投喂列表、投喂详情、投喂者资料和合并列表均保留页面所需头像 URL/脱敏联系信息，不返回原始 email/IP/User-Agent；管理 API 仍返回管理所需完整记录 |
 
@@ -65,7 +65,7 @@ Route Handlers ──> Neon/PostgreSQL
 2. 公开 DTO 首轮已收敛：匿名列表、数字详情、投喂者资料和合并列表使用 `lib/public-donation.ts` 显式投影。
 3. 数据访问双入口：`lib/db.ts` 与 Route Handler 内直接 Neon SQL。
 4. 邮件链路已首轮收敛：模板渲染与 transport 只有 `lib/email-template.ts` / `lib/email.ts`；管理员 API 仍需确认外部调用契约。
-5. 配置 schema/事务缺失：服务端仅校验 object，批量更新可部分成功。
+5. 配置 schema/事务缺失：服务端仅校验 object，批量更新可部分成功；payment_methods 历史 JSONB 兼容 normalize 仍待单独治理。
 6. 构建门禁已恢复：R1 修复 Recharts formatter 类型错误并移除 `ignoreBuildErrors`；构建仍依赖环境变量和可访问数据库配置。
 7. 测试基础已建立：`tsx` 已声明，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；接口级认证测试仍待补。
 8. 包管理合同已收敛：仅保留 pnpm lockfile，Node/pnpm 版本约束写入 `package.json` 与 `.nvmrc`。

@@ -3,8 +3,10 @@
  * Safe for use in both Server and Client components
  */
 
+import type { PaymentMethodValue } from './payment-methods';
+
 export interface PaymentMethod {
-    value: string;
+    value: PaymentMethodValue | (string & {});
     label: string;
 }
 

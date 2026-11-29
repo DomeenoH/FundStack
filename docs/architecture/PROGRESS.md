@@ -28,6 +28,7 @@
 - 公开配置改为显式 allowlist 投影；`email_config`、SMTP/API 凭据与未知字段不进入 `/api/config` 或 `SiteNav`。
 - 邮件业务通知移除服务端自 HTTP 回环，固定三种模板，模板变量 HTML 转义；`lib/email-service.ts` 已删除，管理员邮件 API 改为 session 保护。
 - 分析计算逻辑已下沉至 `lib/analytics.ts`，Route Handler 仅保留 HTTP/数据库适配。
+- 支付方式 canonical value、颜色和未知值 fallback 已集中到 `lib/payment-methods.ts`；validation、配置类型及各页面复用，未修改数据库 schema 或历史 JSONB 结构。
 
 ## 执行原则
 
