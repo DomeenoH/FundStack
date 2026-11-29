@@ -1,98 +1,74 @@
 import nodemailer from 'nodemailer';
-import { DEFAULT_CONFIG, SiteConfig } from './config';
-import { fetchJson } from './api';
+import { getConfig } from './config';
+import type { SiteConfig } from './config-shared';
+import {
+  EmailTemplateData,
+  EmailTemplateName,
+  renderEmailTemplate,
+} from './email-template';
 
-// Helper to get config (server-side only)
-async function getConfig(): Promise<SiteConfig> {
-  // In a real app, you might fetch this from a database or cache
-  // For now, we'll try to fetch from the API if possible, or use defaults
-  try {
-    const res = await fetch('http://localhost:3000/api/config', { next: { revalidate: 60 } });
-    if (res.ok) {
-      const data = await res.json();
-      return data.config;
-    }
-  } catch (e) {
-    console.warn('Failed to fetch config for email, using defaults');
-  }
-  return DEFAULT_CONFIG;
-}
+export type { EmailTemplateData, EmailTemplateName } from './email-template';
 
 export async function sendEmail(
   to: string,
   subject: string,
   html: string,
-  config?: SiteConfig
+  config?: SiteConfig,
 ): Promise<boolean> {
   try {
     const siteConfig = config || await getConfig();
     const emailConfig = siteConfig.email_config;
 
-    async function createTransporter(config: SiteConfig) {
-      const emailConfig = config.email_config;
-      // If enabled is explicitly false, return null. If undefined, check env vars.
-      if (emailConfig?.enabled === false) return null;
+    if (!emailConfig?.enabled) return false;
 
-      // Determine provider: config > env > default(smtp)
-      const provider = emailConfig?.provider || process.env.EMAIL_PROVIDER || 'smtp';
+    const provider = emailConfig.provider || process.env.EMAIL_PROVIDER || 'smtp';
+    let transportConfig: Record<string, unknown>;
 
-      let transportConfig: any = {};
-
-      if (provider === 'resend') {
-        transportConfig = {
-          host: 'smtp.resend.com',
-          port: 465,
-          secure: true,
-          auth: {
-            user: 'resend',
-            pass: emailConfig?.apiKey || process.env.EMAIL_API_KEY || emailConfig?.auth_pass,
-          },
-        };
-      } else if (provider === 'sendgrid') {
-        transportConfig = {
-          host: 'smtp.sendgrid.net',
-          port: 587,
-          secure: false,
-          auth: {
-            user: 'apikey',
-            pass: emailConfig?.apiKey || process.env.EMAIL_API_KEY || emailConfig?.auth_pass,
-          },
-        };
-      } else {
-        // Default SMTP
-        transportConfig = {
-          host: emailConfig?.host || process.env.SMTP_HOST,
-          port: Number(emailConfig?.port || process.env.SMTP_PORT || 465),
-          secure: emailConfig?.secure ?? (process.env.SMTP_SECURE === 'true'),
-          auth: {
-            user: emailConfig?.auth_user || process.env.SMTP_USER,
-            pass: emailConfig?.auth_pass || process.env.SMTP_PASSWORD,
-          },
-        };
-      }
-
-      // If missing critical config, return null
-      if (!transportConfig.host || !transportConfig.auth?.pass) {
-        console.warn('Email transporter config missing host or password');
-        return null;
-      }
-
-      return nodemailer.createTransport(transportConfig);
+    if (provider === 'resend') {
+      transportConfig = {
+        host: 'smtp.resend.com',
+        port: 465,
+        secure: true,
+        auth: {
+          user: 'resend',
+          pass: emailConfig.apiKey || process.env.EMAIL_API_KEY || emailConfig.auth_pass,
+        },
+      };
+    } else if (provider === 'sendgrid') {
+      transportConfig = {
+        host: 'smtp.sendgrid.net',
+        port: 587,
+        secure: false,
+        auth: {
+          user: 'apikey',
+          pass: emailConfig.apiKey || process.env.EMAIL_API_KEY || emailConfig.auth_pass,
+        },
+      };
+    } else {
+      transportConfig = {
+        host: emailConfig.host || process.env.SMTP_HOST,
+        port: Number(emailConfig.port || process.env.SMTP_PORT || 465),
+        secure: emailConfig.secure ?? (process.env.SMTP_SECURE === 'true'),
+        auth: {
+          user: emailConfig.auth_user || process.env.SMTP_USER,
+          pass: emailConfig.auth_pass || process.env.SMTP_PASSWORD,
+        },
+      };
     }
-    const transporter = await createTransporter(siteConfig);
 
-    if (!transporter) {
-      console.log('Email disabled in config or transporter could not be created.');
+    const auth = transportConfig.auth as { pass?: string } | undefined;
+    if (!transportConfig.host || !auth?.pass) {
+      console.warn('Email transporter config missing host or password');
       return false;
     }
 
+    const transporter = nodemailer.createTransport(transportConfig);
     await transporter.sendMail({
-      from: `"${emailConfig?.from_name}" <${emailConfig?.from_email}>`,
+      from: `"${emailConfig.from_name}" <${emailConfig.from_email}>`,
       to,
       subject,
       html,
     });
-
     return true;
   } catch (error) {
     console.error('Email send failed:', error);
@@ -100,81 +76,39 @@ export async function sendEmail(
   }
 }
 
-export async function sendDonationNotification(
+async function sendTemplateEmail(
+  to: string,
+  templateName: EmailTemplateName,
+  data: EmailTemplateData,
+): Promise<boolean> {
+  try {
+    const config = await getConfig();
+    const rendered = renderEmailTemplate(config, templateName, data);
+    if (!rendered) return false;
+    return sendEmail(to, rendered.subject, rendered.html, config);
+  } catch (error) {
+    console.error('Template email send failed:', error);
+    return false;
+  }
+}
+
+export function sendDonationNotification(
   adminEmail: string,
-  donationData: any
+  donationData: EmailTemplateData,
 ): Promise<boolean> {
-  try {
-    // We use the absolute URL for server-side fetch
-    let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-    if (!baseUrl.startsWith('http')) {
-      baseUrl = `https://${baseUrl}`;
-    }
-    const response = await fetch(`${baseUrl}/api/email/send`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        to: adminEmail,
-        template: 'donation_notification',
-        data: donationData
-      })
-    });
-
-    return response.ok;
-  } catch (error) {
-    console.error('Failed to send email:', error);
-    return false;
-  }
+  return sendTemplateEmail(adminEmail, 'donation_notification', donationData);
 }
 
-export async function sendDonationConfirmation(
+export function sendDonationConfirmation(
   userEmail: string,
-  donationData: any
+  donationData: EmailTemplateData,
 ): Promise<boolean> {
-  try {
-    let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-    if (!baseUrl.startsWith('http')) {
-      baseUrl = `https://${baseUrl}`;
-    }
-    const response = await fetch(`${baseUrl}/api/email/send`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        to: userEmail,
-        template: 'donation_confirmation',
-        data: donationData
-      })
-    });
-
-    return response.ok;
-  } catch (error) {
-    console.error('Failed to send email:', error);
-    return false;
-  }
+  return sendTemplateEmail(userEmail, 'donation_confirmation', donationData);
 }
 
-export async function sendDonationReply(
+export function sendDonationReply(
   userEmail: string,
-  replyData: any
+  replyData: EmailTemplateData,
 ): Promise<boolean> {
-  try {
-    let baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-    if (!baseUrl.startsWith('http')) {
-      baseUrl = `https://${baseUrl}`;
-    }
-    const response = await fetch(`${baseUrl}/api/email/send`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        to: userEmail,
-        template: 'donation_reply',
-        data: replyData
-      })
-    });
-
-    return response.ok;
-  } catch (error) {
-    console.error('Failed to send email:', error);
-    return false;
-  }
+  return sendTemplateEmail(userEmail, 'donation_reply', replyData);
 }

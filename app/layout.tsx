@@ -3,6 +3,7 @@ import './globals.css'
 import { SiteNav } from '@/components/site-nav'
 
 import { getConfig } from '@/lib/config'
+import { toPublicConfig } from '@/lib/public-config'
 import { getCreatorAvatarUrl } from '@/lib/avatar-utils'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -49,12 +50,12 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const config = await getConfig();
+  const publicConfig = toPublicConfig(await getConfig());
 
   return (
     <html lang="zh-CN">
       <body className={`font-sans antialiased`}>
-        <SiteNav config={config} />
+        <SiteNav config={publicConfig} />
         {children}
       </body>
     </html>

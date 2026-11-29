@@ -6,9 +6,9 @@
 
 - [x] **R0 统一管理员认证首轮**：管理页、配置页、投喂详情页、详情回复和回复接口已统一使用 HttpOnly Cookie session；移除前端 localStorage Basic Auth、Base64 解码和 `admin123` 后备值。剩余工作是补接口级认证回归测试并复核所有管理端点。
 - [x] **R1 定义公开 DTO**：新增 `lib/public-donation.ts`，统一投喂列表/详情、合并列表与投喂者资料的匿名字段投影；匿名响应移除原始 email/IP/User-Agent/任意数据库字段，保留服务端生成头像 URL 和脱敏联系人；前端迁移并添加字段测试。
-- [ ] **R2 邮件发送入口收敛**：把 `/api/email/send` 的认证/授权方式、固定模板名、输入校验和调用方定清；避免从服务端自 HTTP 回环。移除或合并未被引用的 `lib/email-service.ts`，删除前检查全仓调用方与模板契约。
-- [ ] **R3 建立测试入口**：声明正确的 TS test runner/依赖，`pnpm test` 覆盖现有分析用例；将 Route Handler 计算纯逻辑从 HTTP 文件拆到单一领域模块（只有确实降低复杂度时），追加投喂状态/DTO/schema 测试。
-- [ ] **R4 恢复类型门禁**：修正 Recharts tooltip formatter 参数类型；移除 `next.config.mjs` 的 `ignoreBuildErrors`；执行 typecheck 和 production build。
+- [x] **R2 邮件发送入口收敛**：业务通知改为直接读取服务端配置并调用统一 Nodemailer transport；模板名固定为三种通知模板，输入校验和 session 鉴权加到 `/api/email/send`；移除自 HTTP 回环与未引用 `lib/email-service.ts`，模板值做 HTML 转义并补投影/渲染测试。
+- [x] **R3 建立测试入口**：声明 `tsx` runner，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；分析计算纯逻辑已从 Route Handler 下沉到 `lib/analytics.ts`。
+- [x] **R4 恢复类型门禁**：修正 Recharts tooltip formatter 参数类型；移除 `next.config.mjs` 的 `ignoreBuildErrors`；`pnpm lint` 已通过，生产构建已用隔离占位环境变量验证。
 - [ ] **R5 单一包管理器**：确认仓库规范后统一锁文件，校准 Next 版本和 README/部署文档；设置 Node/pnpm 版本约束。
 - [ ] **R6 数据访问边界**：将详情、回复、迁移 Route Handler 的直连 SQL 迁到稳定数据访问模块；保持既有响应合同并逐端点测试。
 - [ ] **R7 配置权威定义**：使用服务端 schema 校验配置 patch、拒绝未知 key；为批量更新建立原子写入策略和一致性测试；处理实例内缓存实际约束。

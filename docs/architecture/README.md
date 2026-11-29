@@ -47,7 +47,7 @@ Route Handlers ──> Neon/PostgreSQL
 | 站点配置 | `site_config` 表 + `lib/config-shared.ts` 的 `SiteConfig`/`DEFAULT_CONFIG` | `lib/config.ts` 进程内缓存 60 秒；配置写入 Promise.all 非事务 |
 | 管理员身份 | `session` HttpOnly Cookie，签名/校验位于 `lib/jwt.ts`、`lib/auth.ts` | R0 已将管理页、详情页和回复接口迁移到 session；待继续补认证回归测试和统一管理 API 约束 |
 | 分析范围 | `app/api/analytics/route.ts` | 计算逻辑与 HTTP 入口同文件；现有测试已接入 `pnpm test`，后续可独立下沉纯领域模块 |
-| 邮件发送 | `lib/email.ts` 与 `/api/email/send` | `lib/email-service.ts` 是未见调用方的第二套实现；需在删除前核对所有调用和是否存在外部导入契约 |
+| 邮件发送 | `lib/email-template.ts` + `lib/email.ts` | 业务通知直接读取服务端配置并发送；`/api/email/send` 仅作为 session 保护的管理员适配层；无调用方的 `lib/email-service.ts` 已移除 |
 | 公开数据 | `lib/public-donation.ts` 中的显式匿名 DTO 投影 | 投喂列表、投喂详情、投喂者资料和合并列表均保留页面所需头像 URL/脱敏联系信息，不返回原始 email/IP/User-Agent；管理 API 仍返回管理所需完整记录 |
 
 ## API 与数据流
@@ -57,22 +57,22 @@ Route Handlers ──> Neon/PostgreSQL
 - 管理操作：`/admin/**` → Route Handlers → Cookie session / 中间件 → 数据库。
 - 配置：首页布局 → `lib/config.ts` → 数据库与默认配置；管理 API 写回 JSONB 配置项。
 - 分析：分析页面 → `/api/analytics` → 全量读取 donation 后在 Node.js 计算时间序列和汇总。
-- 邮件：投喂/回复 Route Handler → `lib/email.ts` → `/api/email/send` → `nodemailer`/provider。
+- 邮件：投喂/回复 Route Handler → `lib/email.ts` → `lib/email-template.ts` → `nodemailer`/provider；管理员邮件 API 复用同一模板/transport。
 
 ## 架构偏离登记
 
 1. 认证迁移已完成首轮：管理页面、投喂详情页和回复 API 使用 Cookie session；仍需补接口契约测试。
 2. 公开 DTO 首轮已收敛：匿名列表、数字详情、投喂者资料和合并列表使用 `lib/public-donation.ts` 显式投影。
 3. 数据访问双入口：`lib/db.ts` 与 Route Handler 内直接 Neon SQL。
-4. 邮件实现重复：`lib/email.ts` 与无调用方的 `lib/email-service.ts`。
+4. 邮件链路已首轮收敛：模板渲染与 transport 只有 `lib/email-template.ts` / `lib/email.ts`；管理员 API 仍需确认外部调用契约。
 5. 配置 schema/事务缺失：服务端仅校验 object，批量更新可部分成功。
 6. 构建门禁已恢复：R1 修复 Recharts formatter 类型错误并移除 `ignoreBuildErrors`；构建仍依赖环境变量和可访问数据库配置。
-7. 测试基础已建立：`tsx` 已声明，`pnpm test` 覆盖分析和匿名 DTO 投影；接口级认证测试仍待补。
+7. 测试基础已建立：`tsx` 已声明，`pnpm test` 覆盖分析、匿名 DTO、公开配置和邮件模板；接口级认证测试仍待补。
 8. 依赖清单并存：npm 与 pnpm lockfile 漂移。
 9. 数据库迁移权威来源不唯一：初始 SQL、增量 SQL、手动脚本和受保护的 GET migrate endpoint 并存。
 10. API 文档与实现漂移：配置 API 文档写 PATCH，代码实现 PUT；部分端点未写入 README。
 11. 数据与缓存：分析全表读取；配置使用实例内缓存，统计缓存 60 秒。
-12. 安全相关待治理：邮件发送端点缺少显式 session 校验；客户端拼图验证码没有服务端 token 验证；CORS 通配符与 credentials 同时设置。
+12. 安全相关待治理：客户端拼图验证码没有服务端 token 验证；CORS 通配符与 credentials 同时设置；邮件管理员 API 的外部使用契约仍待 D5 确认。
 
 ## 待生产验证
 

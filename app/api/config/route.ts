@@ -5,6 +5,7 @@
 
 import { NextResponse } from 'next/server';
 import { getConfig } from '@/lib/config';
+import { toPublicConfig } from '@/lib/public-config';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,7 +15,7 @@ export async function GET() {
 
         return NextResponse.json({
             success: true,
-            data: config,
+            data: toPublicConfig(config),
         });
     } catch (error) {
         console.error('[投喂小站] Error fetching site config:', error);

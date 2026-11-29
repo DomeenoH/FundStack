@@ -12,19 +12,21 @@
 | 批次 | 范围 | 状态 | 验证/结果 |
 |---|---|---|---|
 | 基线 | 架构地图、状态所有权、API/数据流、偏离清单 | 完成 | 见 `README.md`；已安装 pnpm 锁定依赖 |
-| R0 | 认证与公开数据、邮件端点风险盘点 | 盘点完成 | 已确认双认证路径、硬编码后备密码、邮件端点无显式 session 校验；匿名列表和详情 DTO 首批收敛已落地，认证和邮件入口继续分批治理 |
-| R1 | 测试/类型门禁 | 完成 | 已添加 `tsx` 与 `pnpm test`，修正两处 formatter 的可空数值处理，移除忽略构建类型错误配置；`pnpm lint`、5 项单测和带占位环境变量的生产构建通过 |
+| R0 | 认证与公开数据、邮件端点风险盘点 | 首轮完成 | 已完成 Cookie session 首轮收敛、匿名 DTO 和公开配置投影；邮件管理员 API 加入 session，剩余是接口级认证测试和 D5 外部契约确认 |
+| R1 | 测试/类型门禁 | 完成 | 已添加 `tsx` 与 `pnpm test`，修正 formatter 可空数值类型，移除忽略构建类型错误配置；`pnpm lint`、11 项单测和带占位环境变量的生产构建通过 |
 
 ## 已完成基线检查
 
 - `pnpm install --frozen-lockfile`：成功，使用 pnpm 10.23.0，安装 316 个依赖；安装阶段忽略 `@tailwindcss/oxide` 和 `sharp` 的构建脚本。
 - 初始 `pnpm lint` 发现 Recharts Tooltip formatter 两处可空参数类型错误，R1 已修复。
 - 初始无测试 runner/script；R1 已声明 `tsx` 并接入 `pnpm test`。
-- 当前 `pnpm lint` 通过；`pnpm test` 共 5 项通过。
+- 当前 `pnpm lint` 通过；`pnpm test` 共 11 项通过，覆盖分析、匿名 DTO、公开配置投影和邮件模板渲染。
 - 无环境变量构建提示必须提供数据库及 JWT 配置；以本地占位值运行后生产构建通过。静态生成时占位数据库连接产生预期 `ECONNREFUSED` 日志，未连接真实数据库。
 - `node_modules` 仅在治理 worktree，未写入主工作树。
 - 匿名投喂 DTO 迁移：列表、详情与投喂者详情改为显式投影；前端头像 URL 与脱敏联系方式由服务端生成，UI 展示保持原契约。
-- `pnpm lint` 和 5 项单元测试在 DTO 迁移后再次通过。
+- 公开配置改为显式 allowlist 投影；`email_config`、SMTP/API 凭据与未知字段不进入 `/api/config` 或 `SiteNav`。
+- 邮件业务通知移除服务端自 HTTP 回环，固定三种模板，模板变量 HTML 转义；`lib/email-service.ts` 已删除，管理员邮件 API 改为 session 保护。
+- 分析计算逻辑已下沉至 `lib/analytics.ts`，Route Handler 仅保留 HTTP/数据库适配。
 
 ## 执行原则
 

@@ -1,70 +1,45 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendEmail } from '@/lib/email';
 import { getConfig } from '@/lib/config';
-import { getCreatorAvatarUrl } from '@/lib/avatar-utils';
+import { isEmailTemplateName, renderEmailTemplate } from '@/lib/email-template';
+import { getSession } from '@/lib/auth';
+import { z } from 'zod';
+
+const emailRequestSchema = z.object({
+  to: z.string().email(),
+  template: z.string(),
+  data: z.record(z.unknown()).default({}),
+});
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { to, template, data } = body;
+    const session = await getSession();
+    if (!session) {
+      return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const parsed = emailRequestSchema.safeParse(await request.json());
+    if (!parsed.success || !isEmailTemplateName(parsed.data.template)) {
+      return NextResponse.json({ success: false, error: 'Invalid email request' }, { status: 400 });
+    }
 
     const config = await getConfig();
-    const emailConfig = config.email_config;
-
-    if (!emailConfig?.enabled) {
-      return NextResponse.json({ success: false, error: 'Email disabled' });
+    const rendered = renderEmailTemplate(config, parsed.data.template, parsed.data.data);
+    if (!rendered) {
+      return NextResponse.json({ success: false, error: 'Email disabled or template disabled' }, { status: 400 });
     }
 
-    // @ts-ignore
-    const templateConfig = emailConfig.templates?.[template];
-
-    if (!templateConfig || !templateConfig.enabled) {
-      return NextResponse.json({ success: false, error: 'Template disabled or not found' });
-    }
-
-    // Variable substitution
-    let subject = templateConfig.subject;
-    let html = templateConfig.body;
-
-    // Resolve avatar URL
-    let avatarUrl = config.creator_avatar;
-    if (config.creator_qq_number) {
-      // Prioritize QQ avatar if QQ number is set
-      avatarUrl = getCreatorAvatarUrl(config.creator_avatar, config.creator_qq_number);
-    } else if (avatarUrl.startsWith('/')) {
-      // Handle local path for default avatar
-      const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-      avatarUrl = `${baseUrl}${avatarUrl}`;
-    }
-
-    // Merge config variables
-    const substitutionData = {
-      ...data,
-      creator_name: config.creator_name,
-      creator_avatar: avatarUrl
-    };
-
-    Object.keys(substitutionData).forEach(key => {
-      const value = substitutionData[key];
-      const regex = new RegExp(`{${key}}`, 'g');
-      subject = subject.replace(regex, String(value));
-      html = html.replace(regex, String(value));
-    });
-
-    const emailSent = await sendEmail(to, subject, html, config);
-
+    const emailSent = await sendEmail(parsed.data.to, rendered.subject, rendered.html, config);
     return NextResponse.json({
-      success: true,
-      email_sent: emailSent
-    });
+      success: emailSent,
+      email_sent: emailSent,
+      ...(emailSent ? {} : { error: 'Email delivery failed' }),
+    }, { status: emailSent ? 200 : 502 });
   } catch (error) {
     console.error('Email send error:', error);
     return NextResponse.json(
-      {
-        success: false,
-        error: 'Internal server error'
-      },
-      { status: 500 }
+      { success: false, error: 'Internal server error' },
+      { status: 500 },
     );
   }
 }
