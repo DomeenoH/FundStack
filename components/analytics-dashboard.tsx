@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, TrendingUp, Users, DollarSign, Clock } from 'lucide-react';
+import { Loader2, RefreshCcw, TrendingUp, Users, DollarSign, Clock } from 'lucide-react';
 import { getPaymentMethodChartColor, getPaymentMethodLabel } from '@/lib/payment-methods';
 import {
   XAxis,
@@ -66,6 +66,8 @@ export function AnalyticsDashboard() {
   const [loading, setLoading] = useState(true);
   const [trendPeriod, setTrendPeriod] = useState<TrendPeriod>('daily');
   const [selectedRange, setSelectedRange] = useState<AnalyticsRangeKey>('all');
+  const [error, setError] = useState(false);
+  const [refreshToken, setRefreshToken] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -74,6 +76,7 @@ export function AnalyticsDashboard() {
       setLoading(true);
 
       try {
+        setError(false);
         const response = await fetch(`/api/analytics?range=${selectedRange}`);
         if (!response.ok) {
           throw new Error(`analytics fetch failed: ${response.status}`);
@@ -87,6 +90,7 @@ export function AnalyticsDashboard() {
         console.error('[投喂小站] Failed to fetch analytics:', error);
         if (active) {
           setAnalytics(null);
+          setError(true);
         }
       } finally {
         if (active) {
@@ -100,7 +104,7 @@ export function AnalyticsDashboard() {
     return () => {
       active = false;
     };
-  }, [selectedRange]);
+  }, [selectedRange, refreshToken]);
 
   if (loading) {
     return (
@@ -113,7 +117,17 @@ export function AnalyticsDashboard() {
   if (!analytics) {
     return (
       <Card className="p-8 text-center text-gray-500 shadow-sm">
-        暂时没能加载投喂分析数据
+        <p>暂时没能加载投喂分析数据</p>
+        {error && (
+          <button
+            type="button"
+            onClick={() => setRefreshToken((token) => token + 1)}
+            className="mx-auto mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+            重试
+          </button>
+        )}
       </Card>
     );
   }

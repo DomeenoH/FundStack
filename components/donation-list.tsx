@@ -120,6 +120,11 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
       return () => controller.abort();
     }, [merge]);
 
+    const openDonation = (donation: Donation) => {
+      const path = merge ? `/list/${donation.id}` : `/donation/${donation.id}`;
+      router.push(path);
+    };
+
     const handleRetry = () => {
       setLoading(true);
       const controller = new AbortController();
@@ -308,11 +313,17 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.05 }}
-                          className="hover:bg-white/60 transition-all duration-200 cursor-pointer group"
-                          onClick={() => {
-                            const path = merge ? `/list/${donation.id}` : `/donation/${donation.id}`;
-                            router.push(path);
+                          className="hover:bg-white/60 transition-all duration-200 cursor-pointer group focus-within:bg-white/60"
+                          tabIndex={0}
+                          role="link"
+                          onClick={() => openDonation(donation)}
+                          onKeyDown={(event) => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                              event.preventDefault();
+                              openDonation(donation);
+                            }
                           }}
+                          aria-label={`查看${donation.user_name}的投喂详情`}
                         >
                           <td className="px-8 py-5 whitespace-nowrap">
                             <Tooltip>
@@ -416,11 +427,17 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        className="p-4 hover:bg-white/60 transition-all duration-200 active:bg-white/80"
-                        onClick={() => {
-                          const path = merge ? `/list/${donation.id}` : `/donation/${donation.id}`;
-                          router.push(path);
+                        className="p-4 hover:bg-white/60 transition-all duration-200 active:bg-white/80 focus-within:bg-white/80"
+                        tabIndex={0}
+                        role="link"
+                        onClick={() => openDonation(donation)}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            openDonation(donation);
+                          }
                         }}
+                        aria-label={`查看${donation.user_name}的投喂详情`}
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex items-center gap-3">

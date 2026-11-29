@@ -78,7 +78,7 @@ export async function GET() {
     ]);
 
     const totalAmount = confirmedDonations.reduce(
-      (sum, d) => sum + Number(d.amount || 0),
+      (sum: number, d: any) => sum + Number(d.amount || 0),
       0
     );
     const averageDonation = confirmedDonations.length > 0 ? totalAmount / confirmedDonations.length : 0;

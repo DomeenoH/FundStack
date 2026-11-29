@@ -1,10 +1,10 @@
 'use client';
 
 import DonationList, { DonationListRef } from '@/components/donation-list';
-import { Heart, Loader2 } from 'lucide-react';
+import { Loader2, RefreshCcw } from 'lucide-react';
 import { DonationSection } from '@/components/donation-section';
 import { useEffect, useState, useRef, useMemo } from 'react';
-import type { SiteConfig } from '@/lib/config';
+import { DEFAULT_CONFIG, type SiteConfig } from '@/lib/config';
 import { fetchJson } from '@/lib/api';
 import { SiteFooter } from '@/components/site-footer';
 import { extractFirstEmoji } from '@/lib/emoji-utils';
@@ -13,12 +13,14 @@ export default function DonationPage() {
   const [config, setConfig] = useState<SiteConfig | null>(null);
   const [loading, setLoading] = useState(true);
   const [subtitle, setSubtitle] = useState('');
+  const [configError, setConfigError] = useState(false);
   const donationListRef = useRef<DonationListRef>(null);
 
   useEffect(() => {
     fetchJson<{ success: boolean; data: SiteConfig }>('/api/config')
       .then(response => {
         const data = response.data;
+        setConfigError(false);
         setConfig(data);
 
         // Randomly select a subtitle
@@ -33,6 +35,9 @@ export default function DonationPage() {
       })
       .catch(err => {
         console.error('Failed to load config:', err);
+        setConfig(DEFAULT_CONFIG);
+        setSubtitle(DEFAULT_CONFIG.site_subtitles[0] || DEFAULT_CONFIG.site_subheading);
+        setConfigError(true);
         setLoading(false);
       });
   }, []);
@@ -79,11 +84,7 @@ export default function DonationPage() {
   }
 
   if (!config) {
-    return (
-      <div className="min-h-screen bg-stone-50/50 flex items-center justify-center">
-        <p className="text-red-500">加载配置失败，请刷新页面重试</p>
-      </div>
-    );
+    return null;
   }
 
   return (
@@ -113,6 +114,20 @@ export default function DonationPage() {
             </p>
           </div>
         </section>
+
+        {configError && (
+          <div className="mx-auto mb-6 flex max-w-6xl items-center justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+            <span>当前使用默认配置，部分站点内容暂未同步。</span>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-amber-300 bg-white px-3 font-medium transition-colors hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            >
+              <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+              重试
+            </button>
+          </div>
+        )}
 
         <DonationSection config={config} onSubmitSuccess={handleSubmitSuccess} />
 

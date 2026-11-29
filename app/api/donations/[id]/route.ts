@@ -46,7 +46,7 @@ export async function GET(
 
         // Case 2: String ID - fetch donor profile
         const rawDonations = await getDonations();
-        const donations: Donation[] = rawDonations.map(d => ({
+        const donations: Donation[] = rawDonations.map((d: any) => ({
             id: d.id,
             user_name: d.user_name,
             user_email: d.user_email,

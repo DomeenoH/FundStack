@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const donations = await getDonations();
-    const normalized = donations.map(donation => ({
+    const normalized = donations.map((donation: any) => ({
       ...donation,
       amount: Number(donation.amount || 0),
     }));

@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     const rawDonations = await getDonations();
 
     // Convert DB result to Donation interface
-    const donations: Donation[] = rawDonations.map(d => ({
+    const donations: Donation[] = rawDonations.map((d: any) => ({
       id: d.id,
       user_name: d.user_name,
       user_email: d.user_email,

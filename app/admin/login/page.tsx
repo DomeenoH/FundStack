@@ -55,7 +55,9 @@ export default function LoginPage() {
                 )}
 
                 <form onSubmit={handleLogin} className="space-y-4">
+                    <label htmlFor="admin-password" className="sr-only">管理员密码</label>
                     <Input
+                        id="admin-password"
                         type="password"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}

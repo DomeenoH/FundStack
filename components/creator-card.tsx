@@ -2,7 +2,7 @@
 'use client';
 
 import Image from 'next/image';
-import { Sparkles, WalletCards, Copy, Check } from 'lucide-react';
+import { WalletCards, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import type { SiteConfig } from '@/lib/config-shared';
 import { motion, AnimatePresence } from 'framer-motion';

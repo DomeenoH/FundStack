@@ -21,7 +21,7 @@ export async function DELETE(request: NextRequest) {
         return NextResponse.json({
             success: true,
             deleted: deleted.length,
-            ids: deleted.map(d => d.id)
+            ids: deleted.map((d: { id: number }) => d.id)
         });
     } catch (error) {
         console.error('[投喂小站] Delete error:', error);

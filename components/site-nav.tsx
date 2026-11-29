@@ -57,10 +57,10 @@ export function SiteNav({ config }: SiteNavProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b bg-white/95 backdrop-blur-lg shadow-sm">
-      <div className="container mx-auto flex items-center justify-between px-3 md:px-4 py-3">
+      <div className="container mx-auto flex min-w-0 items-center justify-between gap-2 px-3 py-3 md:px-4">
         <Link
           href="/"
-          className="font-bold text-lg md:text-xl tracking-tight text-slate-800 hover:text-slate-600 transition-colors duration-300 shrink-0 flex items-center gap-2"
+          className="min-w-0 shrink truncate font-bold text-lg tracking-tight text-slate-800 transition-colors duration-300 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 md:text-xl"
         >
           {showAvatar && (
             <img
@@ -71,20 +71,24 @@ export function SiteNav({ config }: SiteNavProps) {
           )}
           {siteTitle}
         </Link>
-        <nav ref={navRef} className="relative flex items-center gap-0.5 md:gap-1 text-xs md:text-sm font-medium">
+        <nav ref={navRef} aria-label="主导航" className="relative flex shrink-0 items-center gap-0.5 text-[11px] font-medium md:gap-1 md:text-sm">
           {NAV_LINKS.map((link, index) => (
             <Link
               key={link.href}
               ref={(el) => { linkRefs.current[index] = el; }}
               href={link.href}
               className={cn(
-                'relative z-10 rounded-lg px-2 md:px-4 py-2 transition-colors duration-300 whitespace-nowrap',
+                'relative z-10 rounded-lg px-1.5 py-2 transition-colors duration-300 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 md:px-4',
+                index >= 2 && 'hidden md:inline-flex',
                 pathname === link.href
                   ? 'text-slate-900'
                   : 'text-slate-600 hover:text-slate-900'
               )}
             >
-              {link.label}
+              <span className={cn(
+                'hidden md:inline',
+                index < 2 && 'inline'
+              )}>{link.label}</span>
             </Link>
           ))}
           {activeIndex !== -1 && activeTabStyle.width > 0 && (

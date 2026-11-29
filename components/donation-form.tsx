@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Loader2, Sparkles, WalletCards, Check } from 'lucide-react';
+import { Loader2, WalletCards, Check } from 'lucide-react';
 import { ApiError, fetchJson } from '@/lib/api';
 import { donationSchema, type DonationFormData } from '@/lib/validation';
 import {
@@ -47,6 +47,11 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
   const [pendingData, setPendingData] = useState<DonationFormData | null>(null);
+  const availablePaymentMethods = useMemo(
+    () => config.payment_methods.filter((method) => method.value !== 'qq' || Boolean(config.payment_qq_number || config.creator_qq_number)),
+    [config.payment_methods, config.payment_qq_number, config.creator_qq_number],
+  );
+  const defaultPaymentMethod = availablePaymentMethods[0]?.value || 'other';
 
   const form = useForm<DonationFormData>({
     resolver: zodResolver(donationSchema),
@@ -56,12 +61,19 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
       user_url: '',
       user_message: '',
       amount: '' as any, // handled by input type number
-      payment_method: 'wechat',
+      payment_method: defaultPaymentMethod as DonationFormData['payment_method'],
     },
   });
 
   const { watch, formState: { isSubmitting } } = form;
   const userMessage = watch('user_message') || '';
+
+  React.useEffect(() => {
+    const currentMethod = form.getValues('payment_method');
+    if (!availablePaymentMethods.some((method) => method.value === currentMethod)) {
+      form.setValue('payment_method', defaultPaymentMethod as DonationFormData['payment_method']);
+    }
+  }, [availablePaymentMethods, defaultPaymentMethod, form]);
 
   // Watch payment method changes to trigger callback
   const paymentMethod = watch('payment_method');
@@ -121,10 +133,9 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
         user_url: '',
         user_message: '',
         amount: '' as any,
-        payment_method: 'wechat',
+        payment_method: defaultPaymentMethod as DonationFormData['payment_method'],
       });
-      // Reset payment method in parent if needed, or keep as is
-      if (onPaymentMethodChange) onPaymentMethodChange('wechat');
+      if (onPaymentMethodChange) onPaymentMethodChange(defaultPaymentMethod);
 
       // Notify parent component to refresh data
       if (onSubmitSuccess) onSubmitSuccess();
@@ -169,14 +180,11 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                 <FormItem className="space-y-3">
                   <FormLabel className="text-sm font-medium text-gray-700">选择支付方式</FormLabel>
                   <div className="grid grid-cols-2 gap-4">
-                    {config.payment_methods.filter(method => {
-                      if (method.value === 'qq') {
-                        return !!(config.payment_qq_number || config.creator_qq_number);
-                      }
-                      return true;
-                    }).map((method) => (
-                      <div
+                    {availablePaymentMethods.map((method) => (
+                      <button
                         key={method.value}
+                        type="button"
+                        aria-pressed={field.value === method.value}
                         onClick={() => {
                           field.onChange(method.value);
                           // onPaymentMethodChange handled by useEffect
@@ -223,7 +231,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                             <Check className="w-3 h-3 text-white" />
                           </div>
                         )}
-                      </div>
+                      </button>
                     ))}
                   </div>
                   <FormMessage />

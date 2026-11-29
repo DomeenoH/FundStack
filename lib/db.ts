@@ -1,11 +1,22 @@
 import { neon } from '@neondatabase/serverless';
 import { unstable_cache } from 'next/cache';
 
-const sql = neon(process.env.DATABASE_URL!);
+type SqlClient = any;
+let sqlClient: SqlClient | null = null;
+
+function getSql(): SqlClient {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error('DATABASE_URL is not configured');
+  }
+
+  sqlClient ??= neon(databaseUrl);
+  return sqlClient;
+}
 
 export async function getDonationById(id: number | string) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       SELECT id, user_name, user_email, user_url, user_message, amount,
              payment_method, status, created_at, reply_content, reply_at
       FROM donations
@@ -20,7 +31,7 @@ export async function getDonationById(id: number | string) {
 
 export async function updateDonationReply(id: number | string, content: string) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       UPDATE donations
       SET reply_content = ${content}, reply_at = NOW()
       WHERE id = ${id}
@@ -36,14 +47,14 @@ export async function updateDonationReply(id: number | string, content: string) 
 export async function getDonations(status?: string) {
   try {
     if (status) {
-      const data = await sql`
+      const data = await getSql()`
         SELECT * FROM donations 
         WHERE status = ${status}
         ORDER BY created_at DESC
       `;
       return data;
     }
-    const data = await sql`
+    const data = await getSql()`
       SELECT * FROM donations 
       ORDER BY created_at DESC
     `;
@@ -56,7 +67,7 @@ export async function getDonations(status?: string) {
 
 export async function getConfirmedDonations() {
   try {
-    const data = await sql`
+    const data = await getSql()`
       SELECT * FROM donations 
       WHERE status = 'confirmed'
       ORDER BY created_at DESC
@@ -79,7 +90,7 @@ export async function createDonation(donation: {
   user_agent?: string;
 }) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       INSERT INTO donations 
       (user_name, user_email, user_url, user_message, amount, payment_method, user_ip, user_agent)
       VALUES 
@@ -97,7 +108,7 @@ export async function createDonation(donation: {
 
 export async function confirmDonation(id: number) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       UPDATE donations
       SET status = 'confirmed', confirmed_at = NOW()
       WHERE id = ${id}
@@ -112,7 +123,7 @@ export async function confirmDonation(id: number) {
 
 export async function rejectDonation(id: number) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       UPDATE donations 
       SET status = 'rejected'
       WHERE id = ${id}
@@ -130,11 +141,11 @@ export async function updateDonationStatus(
   status: 'pending' | 'confirmed' | 'rejected'
 ) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       UPDATE donations
       SET
         status = ${status},
-        confirmed_at = ${status === 'confirmed' ? sql`NOW()` : null}
+        confirmed_at = ${status === 'confirmed' ? getSql()`NOW()` : null}
       WHERE id = ${id}
       RETURNING *
     `;
@@ -150,7 +161,7 @@ export async function updateDonationStatus(
 export const getStats = unstable_cache(
   async () => {
     try {
-      const data = await sql`
+      const data = await getSql()`
         SELECT
           COUNT(*) FILTER (WHERE status != 'rejected') as total_count,
           COUNT(CASE WHEN status = 'confirmed' THEN 1 END) as confirmed_count,
@@ -177,7 +188,7 @@ export const getStats = unstable_cache(
 
 export async function checkRateLimit(ip: string): Promise<number> {
   try {
-    const data = await sql`
+    const data = await getSql()`
       SELECT COUNT(*) as count FROM donations 
       WHERE user_ip = ${ip} 
       AND created_at > NOW() - INTERVAL '24 hours'
@@ -193,7 +204,7 @@ export async function checkRateLimit(ip: string): Promise<number> {
 
 export async function getSiteConfig() {
   try {
-    const data = await sql`
+    const data = await getSql()`
       SELECT key, value, description, updated_at 
       FROM site_config
       ORDER BY key
@@ -212,7 +223,7 @@ export async function getSiteConfig() {
 
 export async function getConfigByKey(key: string) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       SELECT value FROM site_config 
       WHERE key = ${key}
     `;
@@ -225,7 +236,7 @@ export async function getConfigByKey(key: string) {
 
 export async function updateConfig(key: string, value: any) {
   try {
-    const data = await sql`
+    const data = await getSql()`
       INSERT INTO site_config (key, value, updated_at)
       VALUES (${key}, ${JSON.stringify(value)}, NOW())
       ON CONFLICT (key) 
@@ -268,7 +279,7 @@ export async function updateDonation(
     // First fetch the existing donation to ensure we don't overwrite fields with null/undefined
     // if we were to use a static query with optional parameters.
     // This also avoids the need for dynamic SQL generation which can be tricky with tagged templates.
-    const existing = await sql`
+    const existing = await getSql()`
       SELECT * FROM donations WHERE id = ${id}
     `;
 
@@ -289,7 +300,7 @@ export async function updateDonation(
     const user_email = data.user_email !== undefined ? (data.user_email || null) : current.user_email;
     const user_url = data.user_url !== undefined ? (data.user_url || null) : current.user_url;
 
-    const result = await sql`
+    const result = await getSql()`
       UPDATE donations
       SET 
         user_name = ${user_name},
@@ -308,7 +319,7 @@ export async function updateDonation(
 
 export async function deleteDonation(id: number) {
   try {
-    const result = await sql`
+    const result = await getSql()`
       DELETE FROM donations
       WHERE id = ${id}
       RETURNING *
@@ -326,7 +337,7 @@ export async function batchDeleteDonations(ids: number[]) {
       return [];
     }
 
-    const result = await sql`
+    const result = await getSql()`
       DELETE FROM donations
       WHERE id = ANY(${ids})
       RETURNING *

@@ -30,6 +30,8 @@
 - 分析计算逻辑已下沉至 `lib/analytics.ts`，Route Handler 仅保留 HTTP/数据库适配。
 - 支付方式 canonical value、颜色和未知值 fallback 已集中到 `lib/payment-methods.ts`；validation、配置类型及各页面复用，未修改数据库 schema 或历史 JSONB 结构。
 - 投喂详情和回复更新已从 Route Handler 直连 SQL 收敛到 `lib/db.ts`；迁移 endpoint 等历史直连路径未在本批次改动。
+- 前端审查优化：修复数据库/JWT 缺失时模块加载即 500；主页配置失败回退默认配置并提供重试；分析失败提供重试；支付卡和投喂列表补键盘/ARIA 语义；移动端导航降级；全局 reduced-motion；移除 Sparkles 图标；支付方式默认值跟随可用配置。
+- 浏览器烟测：`/`、`/admin/login` 和 `/api/config` 在无数据库环境可返回 200；公开列表接口仍按预期返回 500 并由前端错误态承接。开发服务器首次编译耗时较长，后续请求已恢复。
 
 ## 执行原则
 

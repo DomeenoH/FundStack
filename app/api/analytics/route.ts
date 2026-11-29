@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     const searchParams = new URL(request.url).searchParams;
     const range = normalizeAnalyticsRange(searchParams.get('range'));
 
-    const normalizedDonations: Donation[] = rawDonations.map((donation) => ({
+    const normalizedDonations: Donation[] = rawDonations.map((donation: any) => ({
       id: donation.id,
       user_name: donation.user_name,
       user_email: donation.user_email,
