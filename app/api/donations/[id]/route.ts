@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
+import { getSession } from '@/lib/auth';
 import { getDonations } from '@/lib/db';
 import { mergeDonors, Donation } from '@/lib/donor-utils';
+import { toPublicDonationDetail, toPublicDonorProfile } from '@/lib/public-donation';
 
 export async function GET(
     request: NextRequest,
@@ -14,7 +16,9 @@ export async function GET(
         if (/^\d+$/.test(id)) {
             const sql = neon(process.env.DATABASE_URL!);
             const data = await sql`
-                SELECT * FROM donations WHERE id = ${id}
+                SELECT id, user_name, user_email, user_url, user_message, amount,
+                       payment_method, status, created_at, reply_content, reply_at
+                FROM donations WHERE id = ${id}
             `;
 
             if (!data.length) {
@@ -24,31 +28,25 @@ export async function GET(
                 );
             }
 
-            // Check for admin authentication
-            const authHeader = request.headers.get('authorization');
-            let isAdmin = false;
-
-            if (authHeader) {
-                try {
-                    const token = authHeader.split(' ')[1];
-                    if (token) {
-                        const decoded = Buffer.from(token, 'base64').toString('utf-8');
-                        const [username, password] = decoded.split(':');
-                        if (username === 'admin' && password === (process.env.ADMIN_PASSWORD || 'admin123')) {
-                            isAdmin = true;
-                        }
-                    }
-                } catch (e) {
-                    // Ignore invalid token
-                }
-            }
+            const isAdmin = Boolean(await getSession());
+            const rawDonation = data[0];
+            const donation: Donation = {
+                id: rawDonation.id,
+                user_name: rawDonation.user_name,
+                user_email: rawDonation.user_email,
+                user_url: rawDonation.user_url,
+                user_message: rawDonation.user_message,
+                amount: Number(rawDonation.amount || 0),
+                payment_method: rawDonation.payment_method,
+                status: rawDonation.status || 'pending',
+                created_at: rawDonation.created_at,
+                reply_content: rawDonation.reply_content,
+                reply_at: rawDonation.reply_at,
+            };
 
             return NextResponse.json({
                 success: true,
-                donation: {
-                    ...data[0],
-                    amount: Number(data[0].amount)
-                },
+                donation: toPublicDonationDetail(donation),
                 is_admin: isAdmin
             });
         }
@@ -109,15 +107,7 @@ export async function GET(
 
         return NextResponse.json({
             success: true,
-            donor: {
-                id: donor.id,
-                user_name: donor.user_name,
-                user_email: donor.user_email,
-                user_url: donor.user_url,
-                total_amount: donor.total_amount,
-                donation_count: donor.donation_count,
-                last_donation_at: donor.last_donation_at
-            },
+            donor: toPublicDonorProfile(donor),
             history: history
         });
 

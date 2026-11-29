@@ -56,6 +56,14 @@ export function getCravatarUrl(email: string, size: number = 200): string {
  * Get user avatar URL based on email
  * Priority: QQ Avatar > Cravatar > Default
  */
+export function getPublicAvatarUrl(email?: string, size: number = 200): string {
+    if (!email) {
+        return '/placeholder-user.jpg';
+    }
+
+    return getCravatarUrl(email, size);
+}
+
 export function getUserAvatarUrl(email?: string, size: number = 200): string {
     // No email provided, return default
     if (!email) {

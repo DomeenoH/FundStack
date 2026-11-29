@@ -303,10 +303,13 @@ export function AnalyticsDashboard() {
                   />
                   <Tooltip
                     contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb' }}
-                    formatter={(value: number, name: string) => [
-                      name === '金额' ? `¥${value.toFixed(2)}` : value,
-                      name,
-                    ]}
+                    formatter={(value, name) => {
+                      const numericValue = Number(value ?? 0);
+                      return [
+                        name === '金额' ? `¥${numericValue.toFixed(2)}` : numericValue,
+                        name,
+                      ];
+                    }}
                     labelStyle={{ color: '#333' }}
                   />
                   <Legend iconType="line" wrapperStyle={{ paddingTop: '20px' }} />
@@ -370,11 +373,12 @@ export function AnalyticsDashboard() {
                     </Pie>
                     <Tooltip
                       contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb' }}
-                      formatter={(value: number, _name: string, item: any) => {
+                      formatter={(value, _name, item) => {
+                        const numericValue = Number(value ?? 0);
                         const count = item?.payload?.count ?? 0;
                         const percent =
-                          totalAmount > 0 ? ((value / totalAmount) * 100).toFixed(1) : '0.0';
-                        return [`¥${value.toFixed(2)} (${percent}%)`, `${count} 笔`];
+                          totalAmount > 0 ? ((numericValue / totalAmount) * 100).toFixed(1) : '0.0';
+                        return [`¥${numericValue.toFixed(2)} (${percent}%)`, `${count} 笔`];
                       }}
                     />
                   </PieChart>

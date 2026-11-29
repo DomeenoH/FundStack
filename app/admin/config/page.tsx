@@ -46,21 +46,10 @@ export default function ConfigManagementPage() {
         setLoading(true);
         setError(null);
         try {
-            const token = localStorage.getItem('adminToken');
-            if (!token) {
-                router.push('/admin');
-                return;
-            }
-
-            const response = await fetch('/api/admin/config', {
-                headers: {
-                    Authorization: `Basic ${token}`,
-                },
-            });
+            const response = await fetch('/api/admin/config');
 
             if (response.status === 401) {
-                localStorage.removeItem('adminToken');
-                router.push('/admin');
+                router.push('/admin/login');
                 return;
             }
 
@@ -84,24 +73,16 @@ export default function ConfigManagementPage() {
         setSuccess(false);
 
         try {
-            const token = localStorage.getItem('adminToken');
-            if (!token) {
-                router.push('/admin');
-                return;
-            }
-
             const response = await fetch('/api/admin/config', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
-                    Authorization: `Basic ${token}`,
                 },
                 body: JSON.stringify({ updates: config }),
             });
 
             if (response.status === 401) {
-                localStorage.removeItem('adminToken');
-                router.push('/admin');
+                router.push('/admin/login');
                 return;
             }
 

@@ -5,8 +5,7 @@ import { useEffect, useState, forwardRef, useImperativeHandle } from 'react';
 import { Card } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Loader2, RefreshCcw } from 'lucide-react';
-import { getUserAvatarUrl, maskContact } from '@/lib/avatar-utils';
-import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { fetchJson } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
@@ -14,7 +13,8 @@ import { cn } from '@/lib/utils';
 interface Donation {
   id: number | string;
   user_name: string;
-  user_email?: string;
+  user_avatar_url: string;
+  user_contact_masked: string;
   user_url?: string;
   amount: number | string;
   payment_method: string;
@@ -331,14 +331,14 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                             <Tooltip>
                               <TooltipTrigger asChild>
                                 <div className="flex items-center gap-3">
-                                  <img src={getUserAvatarUrl(donation.user_email, 40)} alt="avatar" className="w-8 h-8 rounded-full shrink-0" />
+                                  <img src={donation.user_avatar_url} alt="avatar" className="w-8 h-8 rounded-full shrink-0" />
                                   <span className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                                     {donation.user_name}
                                   </span>
                                 </div>
                               </TooltipTrigger>
                               <TooltipContent>
-                                <p>{maskContact(donation.user_email)}</p>
+                                <p>{donation.user_contact_masked}</p>
                               </TooltipContent>
                             </Tooltip>
                           </td>
@@ -378,7 +378,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3"><polyline points="9 17 4 12 9 7" /><path d="M20 18v-2a4 4 0 0 0-4-4H4" /></svg>
                                         </span>
                                       </TooltipTrigger>
-                                      <TooltipContent>
+                                              <TooltipContent>
                                         <p className="max-w-xs font-medium text-xs text-gray-500 mb-1">{creatorName}回复：</p>
                                         <p className="max-w-xs">{donation.reply_content}</p>
                                       </TooltipContent>
@@ -437,7 +437,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                       >
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex items-center gap-3">
-                            <img src={getUserAvatarUrl(donation.user_email, 40)} alt="avatar" className="w-10 h-10 rounded-full shrink-0 border border-white shadow-sm" />
+                            <img src={donation.user_avatar_url} alt="avatar" className="w-10 h-10 rounded-full shrink-0 border border-white shadow-sm" />
                             <div>
                               <div className="font-bold text-gray-900">{donation.user_name}</div>
                               <div className="text-xs text-gray-500">{formatDateTime(donation.created_at).date} {formatDateTime(donation.created_at).time}</div>

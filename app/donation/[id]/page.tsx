@@ -9,12 +9,11 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { fetchJson } from '@/lib/api';
 import { motion } from 'framer-motion';
-import { getUserAvatarUrl } from '@/lib/avatar-utils';
 
 interface DonationDetail {
     id: number;
     user_name: string;
-    user_email?: string;
+    user_avatar_url: string;
     user_url?: string;
     amount: number;
     payment_method: string;
@@ -53,16 +52,9 @@ export default function DonationDetailPage() {
     useEffect(() => {
         const loadData = async () => {
             try {
-                const token = localStorage.getItem('adminToken');
-                const headers: HeadersInit = {};
-                if (token) {
-                    headers['Authorization'] = `Basic ${token}`;
-                }
-
                 const [donationData, configData] = await Promise.all([
                     fetchJson<{ donation: DonationDetail; is_admin?: boolean }>(
-                        `/api/donations/${params.id}`,
-                        { headers }
+                        `/api/donations/${params.id}`
                     ),
                     fetchJson<{ success: boolean; data: { creator_name: string } }>('/api/config')
                 ]);
@@ -77,10 +69,6 @@ export default function DonationDetailPage() {
                     setIsAdmin(true);
                 } else {
                     setIsAdmin(false);
-                    // If we had a token but backend says not admin, it's invalid/expired
-                    if (token) {
-                        localStorage.removeItem('adminToken');
-                    }
                 }
             } catch (err) {
                 console.error('Failed to fetch donation details:', err);
@@ -99,12 +87,10 @@ export default function DonationDetailPage() {
         if (!replyContent.trim()) return;
         setSubmittingReply(true);
         try {
-            const token = localStorage.getItem('adminToken');
             const response = await fetch(`/api/donations/${params.id}/reply`, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Basic ${token}`
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ content: replyContent })
             });
@@ -162,7 +148,7 @@ export default function DonationDetailPage() {
                             <div className="flex items-center gap-4">
                                 <div className="w-16 h-16 rounded-full border-4 border-white shadow-sm overflow-hidden">
                                     <img
-                                        src={getUserAvatarUrl(donation.user_email, 64)}
+                                        src={donation.user_avatar_url || '/placeholder-user.jpg'}
                                         alt={donation.user_name}
                                         className="w-full h-full object-cover"
                                     />

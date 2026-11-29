@@ -78,12 +78,6 @@ export default function AdminPage() {
     const fetchDonations = async () => {
       setLoading(true);
       try {
-        // Note: API route at /api/admin/donations needs to be updated to use session cookie instead of Basic Auth
-        // For now, we assume the API route might still be checking Basic Auth which we need to fix next.
-        // But actually, the requirements said: "Remove Basic Auth logic" in `app/api/admin/auth.ts`
-        // So we should expect the API to be protected by Middleware or Session check as well?
-        // The middleware protects the page. The API route should also be protected.
-        // We will update the API route separately to verify session.
         const response = await fetch('/api/admin/donations');
 
         if (response.ok) {
@@ -153,12 +147,10 @@ export default function AdminPage() {
     if (!replyContent.trim()) return;
     setSubmittingReply(true);
     try {
-      const token = localStorage.getItem('adminToken');
       const response = await fetch(`/api/donations/${id}/reply`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Basic ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify({ content: replyContent })
       });

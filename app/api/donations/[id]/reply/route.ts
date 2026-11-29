@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { neon } from '@neondatabase/serverless';
+import { getSession } from '@/lib/auth';
 
 export async function POST(
     request: NextRequest,
@@ -7,16 +8,8 @@ export async function POST(
 ) {
     const params = await props.params;
     try {
-        const authHeader = request.headers.get('authorization');
-        if (!authHeader) {
-            return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-        }
-
-        const token = authHeader.split(' ')[1];
-        const decoded = Buffer.from(token, 'base64').toString('utf-8');
-        const [username, password] = decoded.split(':');
-
-        if (username !== 'admin' || password !== (process.env.ADMIN_PASSWORD || 'admin123')) {
+        const session = await getSession();
+        if (!session) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
@@ -29,10 +22,10 @@ export async function POST(
 
         // Update donation with reply
         const data = await sql`
-      UPDATE donations 
+      UPDATE donations
       SET reply_content = ${content}, reply_at = NOW()
       WHERE id = ${params.id}
-      RETURNING *
+      RETURNING id, user_name, user_email, user_message, amount, reply_content, reply_at
     `;
 
         if (!data.length) {
@@ -53,8 +46,12 @@ export async function POST(
 
         return NextResponse.json({
             donation: {
-                ...donation,
-                amount: Number(donation.amount)
+                id: donation.id,
+                user_name: donation.user_name,
+                user_message: donation.user_message,
+                amount: Number(donation.amount || 0),
+                reply_content: donation.reply_content,
+                reply_at: donation.reply_at,
             }
         });
     } catch (error) {

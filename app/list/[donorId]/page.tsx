@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { ArrowLeft, Loader2, User, Calendar, CreditCard } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { fetchJson } from '@/lib/api';
-import { getUserAvatarUrl } from '@/lib/avatar-utils';
 
 interface DonationHistoryItem {
     id: number;
@@ -24,7 +23,8 @@ interface DonationHistoryItem {
 interface DonorDetails {
     id: string;
     user_name: string;
-    user_email?: string;
+    user_avatar_url: string;
+    user_contact_masked: string;
     user_url?: string;
     total_amount: number;
     donation_count: number;
@@ -110,7 +110,7 @@ export default function DonorDetailPage() {
                 <div className="mb-8 flex items-center gap-6">
                     <div className="w-20 h-20 rounded-full border-4 border-white shadow-sm overflow-hidden bg-white">
                         <img
-                            src={getUserAvatarUrl(donor.user_email, 80)}
+                            src={donor.user_avatar_url}
                             alt={donor.user_name}
                             className="w-full h-full object-cover"
                         />
@@ -119,6 +119,7 @@ export default function DonorDetailPage() {
                         <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
                             {donor.user_name} 的投喂记录
                         </h1>
+                        {donor.user_contact_masked && <p className="text-sm text-gray-500">{donor.user_contact_masked}</p>}
                         {donor.user_url && (
                             <a
                                 href={donor.user_url}
