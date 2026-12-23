@@ -75,8 +75,8 @@ export function PaymentQrPanel({
             </div>
             <div
               className={cn(
-                'flex items-center gap-2 text-sm font-medium text-gray-600',
-                compact ? 'mt-3' : 'mt-6 text-gray-500'
+                'flex items-center gap-2 text-sm font-medium text-gray-600 dark:text-zinc-300',
+                compact ? 'mt-3' : 'mt-6 text-gray-500 dark:text-zinc-400'
               )}
             >
               <span
@@ -114,12 +114,12 @@ export function PaymentQrPanel({
               />
             </div>
             <div className={cn('flex flex-col items-center gap-2', compact ? 'mt-3' : 'mt-6 gap-3')}>
-              <div className="flex items-center gap-2 text-sm font-medium text-gray-500">
+              <div className="flex items-center gap-2 text-sm font-medium text-gray-500 dark:text-zinc-400">
                 <span className="w-2 h-2 rounded-full bg-blue-500" />
                 QQ 支付
               </div>
-              <div className="flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-xl border border-gray-200 shadow-sm">
-                <span className="text-base md:text-lg font-mono font-bold text-gray-900">
+              <div className="flex items-center gap-2 bg-white dark:bg-zinc-900 px-3.5 py-1.5 rounded-xl border border-gray-200 dark:border-zinc-700 shadow-sm">
+                <span className="text-base md:text-lg font-mono font-bold text-gray-900 dark:text-zinc-100">
                   {qqNumber || '未设置'}
                 </span>
                 <Button
@@ -150,11 +150,11 @@ export function PaymentQrPanel({
             transition={{ duration: 0.2 }}
             className="flex flex-col items-center text-center max-w-xs py-2"
           >
-            <div className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center mb-2.5">
-              <WalletCards className="w-5 h-5 text-gray-400" />
+            <div className="w-10 h-10 bg-gray-100 dark:bg-zinc-800 rounded-full flex items-center justify-center mb-2.5">
+              <WalletCards className="w-5 h-5 text-gray-400 dark:text-zinc-400" />
             </div>
-            <h4 className="text-gray-900 font-semibold mb-1 text-sm md:text-base">感谢你的支持</h4>
-            <p className="text-xs md:text-sm text-gray-500 leading-relaxed">
+            <h4 className="text-gray-900 dark:text-zinc-100 font-semibold mb-1 text-sm md:text-base">感谢你的支持</h4>
+            <p className="text-xs md:text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
               {activeMethod === 'other'
                 ? '请通过其他方式联系站长进行投喂，每一份心意都值得被铭记。'
                 : '选择支付方式，开启投喂之旅。'}

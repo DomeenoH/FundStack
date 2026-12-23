@@ -44,13 +44,13 @@ export function CreatorCard({
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
           className="relative mb-5 md:mb-6"
         >
-          <div className="absolute inset-0 rounded-full bg-gray-100/50 blur-2xl opacity-50" />
+          <div className="absolute inset-0 rounded-full bg-gray-100/50 dark:bg-zinc-800/50 blur-2xl opacity-50" />
           <Image
             src={creatorAvatarUrl}
             alt="Avatar"
             width={120}
             height={120}
-            className="relative h-24 w-24 md:h-28 md:w-28 rounded-full object-cover shadow-lg border-4 border-white"
+            className="relative h-24 w-24 md:h-28 md:w-28 rounded-full object-cover shadow-lg border-4 border-white dark:border-zinc-800"
             priority
             onError={() => setAvatarError(true)}
           />
@@ -79,11 +79,11 @@ export function CreatorCard({
           )}
         </motion.div>
 
-        <h3 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight mb-1.5 md:mb-2">{config.creator_name}</h3>
-        <p className="text-xs md:text-sm text-gray-500 font-medium tracking-wide uppercase opacity-80 mb-3 md:mb-4">
+        <h3 className="text-xl md:text-2xl font-bold text-gray-900 dark:text-zinc-100 tracking-tight mb-1.5 md:mb-2">{config.creator_name}</h3>
+        <p className="text-xs md:text-sm text-gray-500 dark:text-zinc-400 font-medium tracking-wide uppercase opacity-80 mb-3 md:mb-4">
           {config.creator_role}
         </p>
-        <p className="text-sm md:text-base text-gray-600 leading-relaxed max-w-xs mx-auto">
+        <p className="text-sm md:text-base text-gray-600 dark:text-zinc-300 leading-relaxed max-w-xs mx-auto">
           {config.creator_description}
         </p>
       </div>

@@ -261,13 +261,13 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                 name="user_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">昵称</FormLabel>
+                    <FormLabel className="text-sm font-medium text-gray-700 dark:text-zinc-300">昵称</FormLabel>
                     <FormControl>
                       <Input
                         placeholder="想怎么称呼你呢"
                         maxLength={config.form_name_max_length}
                         {...field}
-                        className="h-12 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all"
+                        className="h-12 rounded-xl bg-gray-50 dark:bg-zinc-800/90 text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 border-transparent dark:border-zinc-700/60 focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500/30 transition-all"
                       />
                     </FormControl>
                     <FormMessage />
@@ -280,15 +280,15 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                 name="user_email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">
-                      邮箱/QQ号 <span className="text-gray-400 font-normal">(可选)</span>
+                    <FormLabel className="text-sm font-medium text-gray-700 dark:text-zinc-300">
+                      邮箱/QQ号 <span className="text-gray-400 dark:text-zinc-500 font-normal">(可选)</span>
                     </FormLabel>
                     <FormControl>
                       <Input
                         type="text"
                         placeholder="用于显示头像，可填QQ号"
                         {...field}
-                        className="h-12 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all"
+                        className="h-12 rounded-xl bg-gray-50 dark:bg-zinc-800/90 text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 border-transparent dark:border-zinc-700/60 focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500/30 transition-all"
                       />
                     </FormControl>
                     <FormMessage />
@@ -355,17 +355,17 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
               name="user_message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-sm font-medium text-gray-700">留言 <span className="text-gray-400 font-normal">(可选)</span></FormLabel>
+                  <FormLabel className="text-sm font-medium text-gray-700 dark:text-zinc-300">留言 <span className="text-gray-400 dark:text-zinc-500 font-normal">(可选)</span></FormLabel>
                   <FormControl>
                     <Textarea
                       placeholder="想对我们说的悄悄话..."
                       maxLength={config.form_message_max_length}
                       rows={3}
                       {...field}
-                      className="resize-none rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all"
+                      className="resize-none rounded-xl bg-gray-50 dark:bg-zinc-800/90 text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 border-transparent dark:border-zinc-700/60 focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500/30 transition-all"
                     />
                   </FormControl>
-                  <div className="text-right text-xs text-gray-400 mt-1">
+                  <div className="text-right text-xs text-gray-400 dark:text-zinc-500 mt-1">
                     {field.value?.length || 0}/{config.form_message_max_length}
                   </div>
                   <FormMessage />
@@ -421,7 +421,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
         </Form>
 
         {config.form_privacy_visible && (
-          <p className="text-xs text-gray-400 text-center mt-6">
+          <p className="text-xs text-gray-400 dark:text-zinc-500 text-center mt-6">
             {config.form_privacy_text}
           </p>
         )}

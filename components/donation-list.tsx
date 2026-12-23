@@ -36,9 +36,9 @@ interface Stats {
 }
 
 const STATUS_BADGE_STYLES = {
-  pending: 'bg-yellow-100 text-yellow-800',
-  confirmed: 'bg-green-100 text-green-800',
-  rejected: 'bg-red-100 text-red-800',
+  pending: 'bg-yellow-100 text-yellow-800 dark:bg-amber-500/20 dark:text-amber-300',
+  confirmed: 'bg-green-100 text-green-800 dark:bg-emerald-500/20 dark:text-emerald-300',
+  rejected: 'bg-red-100 text-red-800 dark:bg-red-500/20 dark:text-red-300',
 };
 
 const STATUS_LABELS = {
@@ -275,27 +275,27 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
             {/* Desktop View: Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-base">
-                <thead className="bg-white/50 border-b border-gray-100/50">
+                <thead className="bg-white/50 dark:bg-zinc-900/90 border-b border-gray-100/50 dark:border-zinc-800">
                   <tr>
-                    <th className="px-8 py-5 text-left font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">投喂者</th>
+                    <th className="px-8 py-5 text-left font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">投喂者</th>
                     {merge ? (
                       <>
-                        <th className="px-8 py-5 text-center font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">投喂次数</th>
-                        <th className="px-8 py-5 text-right font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">总金额</th>
-                        <th className="px-8 py-5 text-left font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">最近时间</th>
+                        <th className="px-8 py-5 text-center font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">投喂次数</th>
+                        <th className="px-8 py-5 text-right font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">总金额</th>
+                        <th className="px-8 py-5 text-left font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">最近时间</th>
                       </>
                     ) : (
                       <>
-                        <th className="px-8 py-5 text-center font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">支付方式</th>
-                        <th className="px-8 py-5 text-right font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">金额</th>
-                        <th className="px-8 py-5 text-left font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">留言</th>
-                        <th className="px-8 py-5 text-center font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">状态</th>
-                        <th className="px-8 py-5 text-left font-bold text-gray-500 uppercase tracking-wider text-xs whitespace-nowrap">时间</th>
+                        <th className="px-8 py-5 text-center font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">支付方式</th>
+                        <th className="px-8 py-5 text-right font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">金额</th>
+                        <th className="px-8 py-5 text-left font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">留言</th>
+                        <th className="px-8 py-5 text-center font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">状态</th>
+                        <th className="px-8 py-5 text-left font-bold text-gray-500 dark:text-zinc-400 uppercase tracking-wider text-xs whitespace-nowrap">时间</th>
                       </>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-50/50">
+                <tbody className="divide-y divide-gray-50/50 dark:divide-zinc-800/70">
                   <AnimatePresence mode="popLayout">
                     {filteredDonations.length === 0 ? (
                       <motion.tr
@@ -314,7 +314,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: index * 0.05 }}
-                          className="hover:bg-white/60 transition-all duration-200 cursor-pointer group focus-within:bg-white/60"
+                          className="hover:bg-white/60 dark:hover:bg-zinc-800/60 transition-all duration-200 cursor-pointer group focus-within:bg-white/60 dark:focus-within:bg-zinc-800/60"
                           tabIndex={0}
                           role="link"
                           onClick={() => openDonation(donation)}
@@ -354,13 +354,13 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
 
                           {merge ? (
                             <>
-                              <td className="px-8 py-5 text-center text-gray-600 font-medium whitespace-nowrap">
+                              <td className="px-8 py-5 text-center text-gray-600 dark:text-zinc-300 font-medium whitespace-nowrap">
                                 {donation.donation_count}
                               </td>
-                              <td className="px-8 py-5 text-right font-bold text-gray-900 whitespace-nowrap">
+                              <td className="px-8 py-5 text-right font-bold text-gray-900 dark:text-zinc-100 whitespace-nowrap">
                                 ¥{formatAmount(donation.amount)}
                               </td>
-                              <td className="px-8 py-5 text-gray-400 text-sm font-medium">
+                              <td className="px-8 py-5 text-gray-400 dark:text-zinc-500 text-sm font-medium">
                                 <div className="flex flex-col">
                                   <span>{formatDateTime(donation.created_at).date}</span>
                                   <span>{formatDateTime(donation.created_at).time}</span>
@@ -374,10 +374,10 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                                   <PaymentIcon method={donation.payment_method} />
                                 </div>
                               </td>
-                              <td className="px-8 py-5 text-right font-bold text-gray-900 whitespace-nowrap">
+                              <td className="px-8 py-5 text-right font-bold text-gray-900 dark:text-zinc-100 whitespace-nowrap">
                                 ¥{formatAmount(donation.amount)}
                               </td>
-                              <td className="px-8 py-5 text-gray-600 text-sm">
+                              <td className="px-8 py-5 text-gray-600 dark:text-zinc-300 text-sm">
                                 <div className="max-w-[360px] break-words whitespace-normal">
                                   {donation.user_message || '-'}
                                   {donation.reply_content && (
@@ -431,14 +431,14 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                     还没有投喂记录，欢迎成为第一位支持者！
                   </motion.div>
                 ) : (
-                  <div className="divide-y divide-gray-100/50">
+                  <div className="divide-y divide-gray-100/50 dark:divide-zinc-800/80">
                     {visibleDonations.map((donation, index) => (
                       <motion.div
                         key={donation.id}
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: index * 0.05 }}
-                        className="p-4 hover:bg-white/60 transition-all duration-200 active:bg-white/80 focus-within:bg-white/80"
+                        className="p-4 hover:bg-white/60 dark:hover:bg-zinc-800/60 transition-all duration-200 active:bg-white/80 dark:active:bg-zinc-800 focus-within:bg-white/80 dark:focus-within:bg-zinc-800"
                         tabIndex={0}
                         role="link"
                         onClick={() => openDonation(donation)}
@@ -469,7 +469,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="font-bold text-lg text-gray-900">¥{formatAmount(donation.amount)}</div>
+                            <div className="font-bold text-lg text-gray-900 dark:text-zinc-100">¥{formatAmount(donation.amount)}</div>
                             <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wide ${STATUS_BADGE_STYLES[donation.status as keyof typeof STATUS_BADGE_STYLES] || STATUS_BADGE_STYLES.pending
                               }`}>
                               {STATUS_LABELS[donation.status as keyof typeof STATUS_LABELS] || donation.status}
@@ -480,16 +480,16 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                         {!merge && (
                           <div className="pl-[52px]">
                             {donation.user_message && (
-                              <div className="text-sm text-gray-600 bg-gray-50/50 p-2 rounded-lg mb-2">
+                              <div className="text-sm text-gray-600 dark:text-zinc-300 bg-gray-50/50 dark:bg-zinc-800/80 p-2 rounded-lg mb-2">
                                 "{donation.user_message}"
                               </div>
                             )}
-                            <div className="flex items-center justify-between text-xs text-gray-400">
+                            <div className="flex items-center justify-between text-xs text-gray-400 dark:text-zinc-500">
                               <span className={cn("font-medium", getPaymentMethodColor(donation.payment_method))}>
                                 {getPaymentMethodShortLabel(donation.payment_method)}
                               </span>
                               {donation.reply_content && (
-                                <span className="flex items-center gap-1 text-blue-600 bg-blue-50 px-2 py-0.5 rounded-full">
+                                <span className="flex items-center gap-1 text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/20 px-2 py-0.5 rounded-full">
                                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-3 h-3"><polyline points="9 17 4 12 9 7" /><path d="M20 18v-2a4 4 0 0 0-4-4H4" /></svg>
                                   已回复
                                 </span>

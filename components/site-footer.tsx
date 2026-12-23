@@ -36,7 +36,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
     if (!config.footer?.enabled) return null;
 
     return (
-        <footer className="py-8 text-center text-sm text-gray-500 space-y-2">
+        <footer className="py-8 text-center text-sm text-gray-500 dark:text-zinc-400 space-y-2">
             {config.footer.text ? (
                 <p>{config.footer.text}</p>
             ) : (
@@ -46,7 +46,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
                         href="https://github.com/DomeenoH/v0-hexo-donate-refactor"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-gray-700 underline transition-colors"
+                        className="hover:text-gray-700 dark:hover:text-zinc-200 underline transition-colors"
                     >
                         FundStack
                     </a>
@@ -58,7 +58,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
             )}
 
             {config.footer.show_runtime && runtime && (
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-gray-400 dark:text-zinc-500">
                     已安全运行 {runtime}
                 </p>
             )}
