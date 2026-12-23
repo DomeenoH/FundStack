@@ -16,9 +16,10 @@ import {
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Loader2, WalletCards, Check } from 'lucide-react';
+import { Loader2, WalletCards, Check, Sparkles, Share2 } from 'lucide-react';
 import { ApiError, fetchJson } from '@/lib/api';
 import { donationSchema, type DonationFormData } from '@/lib/validation';
+import { DONATION_TIERS, getAmountVibe } from '@/lib/donation-presets';
 import {
   Form,
   FormControl,
@@ -45,6 +46,7 @@ interface DonationFormProps {
 
 export default function DonationForm({ config, onPaymentMethodChange, onSubmitSuccess, mobilePaymentSlot }: DonationFormProps) {
   const [success, setSuccess] = useState(false);
+  const [lastSubmitted, setLastSubmitted] = useState<{ user_name: string; amount: number; user_message?: string } | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
   const [pendingData, setPendingData] = useState<DonationFormData | null>(null);
@@ -68,6 +70,8 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
 
   const { watch, formState: { isSubmitting } } = form;
   const userMessage = watch('user_message') || '';
+  const watchedAmount = watch('amount');
+  const amountVibe = useMemo(() => getAmountVibe(watchedAmount), [watchedAmount]);
 
   React.useEffect(() => {
     const currentMethod = form.getValues('payment_method');
@@ -128,6 +132,11 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
       });
 
       setSuccess(true);
+      setLastSubmitted({
+        user_name: data.user_name,
+        amount: data.amount,
+        user_message: data.user_message,
+      });
       form.reset({
         user_name: '',
         user_email: '',
@@ -141,7 +150,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
       // Notify parent component to refresh data
       if (onSubmitSuccess) onSubmitSuccess();
 
-      setTimeout(() => setSuccess(false), 5000);
+      setTimeout(() => setSuccess(false), 12000);
     } catch (err) {
       console.error('[投喂小站] Donation form error:', err);
       if (err instanceof ApiError) {
@@ -154,17 +163,17 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
 
   return (
     <>
-      <Card className="w-full max-w-md mx-auto p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-white/20 bg-white/80 backdrop-blur-xl rounded-3xl">
+      <Card className="w-full max-w-md mx-auto p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-white/20 bg-white/80 backdrop-blur-xl rounded-3xl dark:bg-zinc-900/80 dark:border-zinc-800/80">
         <div className="mb-4 md:mb-8">
-          <h2 className="text-xl md:text-2xl font-bold mb-1 md:mb-2 text-gray-900 tracking-tight">{config.form_title}</h2>
-          <p className="text-xs md:text-sm text-gray-500 leading-relaxed">
+          <h2 className="text-xl md:text-2xl font-bold mb-1 md:mb-2 text-gray-900 dark:text-zinc-100 tracking-tight">{config.form_title}</h2>
+          <p className="text-xs md:text-sm text-gray-500 dark:text-zinc-400 leading-relaxed">
             {config.form_description}
           </p>
         </div>
 
         {submitError && (
-          <Alert className="bg-red-50 border-red-200 mb-4 md:mb-6 rounded-xl">
-            <AlertDescription className="text-red-800 font-medium">
+          <Alert className="bg-red-50 border-red-200 dark:bg-red-950/50 dark:border-red-900 mb-4 md:mb-6 rounded-xl">
+            <AlertDescription className="text-red-800 dark:text-red-300 font-medium">
               {submitError}
             </AlertDescription>
           </Alert>
@@ -179,7 +188,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
               name="payment_method"
               render={({ field }) => (
                 <FormItem className="space-y-2 md:space-y-3">
-                  <FormLabel className="text-sm font-medium text-gray-700">选择支付方式</FormLabel>
+                  <FormLabel className="text-sm font-medium text-gray-700 dark:text-zinc-300">选择支付方式</FormLabel>
                   <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                     {availablePaymentMethods.map((method) => (
                       <button
@@ -191,10 +200,10 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                           // onPaymentMethodChange handled by useEffect
                         }}
                         className={cn(
-                          "cursor-pointer relative flex flex-row md:flex-col items-center justify-center gap-2 md:gap-0 px-3 py-2.5 md:p-4 rounded-2xl border-2 transition-all duration-200 hover:bg-gray-50 group",
+                          "cursor-pointer relative flex flex-row md:flex-col items-center justify-center gap-2 md:gap-0 px-3 py-2.5 md:p-4 rounded-2xl border-2 transition-all duration-200 hover:bg-gray-50 dark:hover:bg-zinc-800 group",
                           field.value === method.value
-                            ? "border-blue-500 bg-blue-50/50"
-                            : "border-transparent bg-gray-50"
+                            ? "border-blue-500 bg-blue-50/50 dark:bg-blue-500/15"
+                            : "border-transparent bg-gray-50 dark:bg-zinc-800/60"
                         )}
                       >
                         <div className="w-6 h-6 md:w-10 md:h-10 md:mb-3 shrink-0 relative flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
@@ -223,7 +232,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                         </div>
                         <span className={cn(
                           "text-sm font-medium",
-                          field.value === method.value ? "text-blue-700" : "text-gray-600"
+                          field.value === method.value ? "text-blue-700 dark:text-blue-300" : "text-gray-600 dark:text-zinc-300"
                         )}>
                           {method.label}
                         </span>
@@ -292,10 +301,31 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-sm font-medium text-gray-700">投喂金额</FormLabel>
+                    <FormLabel className="text-sm font-medium text-gray-700 dark:text-zinc-300">投喂金额</FormLabel>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
+                      {DONATION_TIERS.map((tier) => {
+                        const selected = Number(field.value) === tier.amount;
+                        return (
+                          <button
+                            key={tier.amount}
+                            type="button"
+                            onClick={() => field.onChange(tier.amount)}
+                            className={cn(
+                              'rounded-xl border px-2.5 py-2 text-left transition-all active:scale-[0.98]',
+                              selected
+                                ? 'border-blue-500 bg-blue-50/80 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300'
+                                : 'border-gray-200/80 bg-gray-50/90 text-gray-700 hover:bg-gray-100 dark:border-zinc-700/80 dark:bg-zinc-800/70 dark:text-zinc-200 dark:hover:bg-zinc-800'
+                            )}
+                          >
+                            <div className="text-xs font-bold">¥{tier.amount}</div>
+                            <div className="text-[11px] opacity-75 truncate">{tier.label}</div>
+                          </button>
+                        );
+                      })}
+                    </div>
                     <FormControl>
                       <div className="relative">
-                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 font-medium">¥</span>
+                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-zinc-400 font-medium">¥</span>
                         <Input
                           type="number"
                           inputMode="decimal"
@@ -306,10 +336,14 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                           {...field}
                           value={Number.isNaN(field.value) ? '' : field.value}
                           onChange={e => field.onChange(e.target.value === '' ? '' : e.target.valueAsNumber)}
-                          className="h-11 md:h-12 pl-8 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all font-medium"
+                          className="h-11 md:h-12 pl-8 rounded-xl bg-gray-50 dark:bg-zinc-800/80 border-transparent focus:bg-white dark:focus:bg-zinc-900 focus:border-blue-500/20 transition-all font-medium"
                         />
                       </div>
                     </FormControl>
+                    <p className="text-xs text-gray-500 dark:text-zinc-400 flex items-center gap-1.5 pt-0.5">
+                      <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                      <span>{amountVibe}</span>
+                    </p>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -344,7 +378,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-12 rounded-xl bg-gray-900 hover:bg-black text-white font-medium shadow-lg shadow-gray-900/20 transition-all active:scale-[0.98]"
+              className="w-full h-12 rounded-xl bg-gray-900 hover:bg-black dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-900 font-medium shadow-lg shadow-gray-900/20 transition-all active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <>
@@ -357,9 +391,29 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
             </Button>
 
             {success && (
-              <Alert className="bg-green-50 border-green-200 rounded-xl">
-                <AlertDescription className="text-green-800 font-medium">
-                  {config.form_success_message || '收到啦！你的投喂正在等待确认，感谢你的支持。'}
+              <Alert className="bg-green-50 border-green-200 dark:bg-emerald-950/50 dark:border-emerald-800 rounded-xl">
+                <AlertDescription className="text-green-800 dark:text-emerald-300 font-medium space-y-2">
+                  <div>{config.form_success_message || '收到啦！你的投喂正在等待确认，感谢你的支持。'}</div>
+                  {lastSubmitted && (
+                    <div className="flex items-center justify-between gap-2 pt-1 text-xs text-green-700/90 dark:text-emerald-300/80">
+                      <span>已记录 {lastSubmitted.user_name} · ¥{lastSubmitted.amount.toFixed(2)}</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const shareText = `刚给 ${config.creator_name} 投喂了 ¥${lastSubmitted.amount.toFixed(2)}：${window.location.href}`;
+                          if (navigator.share) {
+                            navigator.share({ title: config.site_title, text: shareText, url: window.location.href }).catch(() => {});
+                          } else {
+                            navigator.clipboard?.writeText(shareText).catch(() => {});
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg bg-white/80 dark:bg-emerald-900/60 px-2 py-1 font-medium hover:bg-white dark:hover:bg-emerald-900"
+                      >
+                        <Share2 className="w-3 h-3" />
+                        分享投喂
+                      </button>
+                    </div>
+                  )}
                 </AlertDescription>
               </Alert>
             )}

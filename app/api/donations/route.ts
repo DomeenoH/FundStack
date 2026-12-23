@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createDonation, checkRateLimit, getStats, getConfirmedDonations } from '@/lib/db';
 import { donationSchema } from '@/lib/validation';
 import { sendDonationNotification, sendDonationConfirmation } from '@/lib/email';
+import { screenDonationSubmission } from '@/lib/decisions';
 
 const RATE_LIMIT_PER_24H = 15;
 const RATE_LIMIT_ENABLED = process.env.RATE_LIMIT_ENABLED !== 'false';
@@ -32,6 +33,18 @@ export async function POST(request: NextRequest) {
           { status: 429 }
         );
       }
+    }
+
+    const screening = await screenDonationSubmission({
+      userName: data.user_name,
+      userMessage: data.user_message,
+    });
+
+    if (screening.decision === 'block') {
+      return NextResponse.json(
+        { success: false, error: '提交内容未通过安全初筛，请修改昵称或留言后重试。' },
+        { status: 400 }
+      );
     }
 
     const donation = await createDonation({

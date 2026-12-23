@@ -10,6 +10,7 @@ import { fetchJson } from '@/lib/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { getPaymentMethodColor, getPaymentMethodShortLabel } from '@/lib/payment-methods';
+import { getDonorBadges } from '@/lib/donation-presets';
 
 interface Donation {
   id: number | string;
@@ -230,9 +231,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">投喂人数</p>
-                  <p className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">{stats.total_donors}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-zinc-100 tracking-tight">{stats.total_donors}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -240,9 +241,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">已提交金额</p>
-                  <p className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">¥{formatAmount(stats.total_amount)}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-zinc-100 tracking-tight">¥{formatAmount(stats.total_amount)}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -250,9 +251,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">已确认</p>
-                  <p className="text-2xl md:text-3xl font-bold text-green-600 tracking-tight">¥{formatAmount(stats.confirmed_amount)}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-green-600 dark:text-emerald-400 tracking-tight">¥{formatAmount(stats.confirmed_amount)}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -260,9 +261,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 dark:bg-zinc-900/70 backdrop-blur-md border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">平均投喂</p>
-                  <p className="text-2xl md:text-3xl font-bold text-blue-600 tracking-tight">
+                  <p className="text-2xl md:text-3xl font-bold text-blue-600 dark:text-sky-400 tracking-tight">
                     ¥{formatAmount(stats.average_donation || 0)}
                   </p>
                 </div>
@@ -270,7 +271,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
             </div>
           )}
 
-          <div className="overflow-hidden rounded-3xl border border-white/40 bg-white/40 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="overflow-hidden rounded-3xl border border-white/40 dark:border-zinc-800/80 bg-white/40 dark:bg-zinc-900/60 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             {/* Desktop View: Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-base">
@@ -330,9 +331,19 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                               <TooltipTrigger asChild>
                                 <div className="flex items-center gap-3">
                                   <img src={donation.user_avatar_url} alt="avatar" className="w-8 h-8 rounded-full shrink-0" />
-                                  <span className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                                    {donation.user_name}
-                                  </span>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <span className="font-semibold text-gray-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                                      {donation.user_name}
+                                    </span>
+                                    {getDonorBadges(donation.amount, Boolean(donation.user_message)).map((badge) => (
+                                      <span
+                                        key={badge.id}
+                                        className={cn('px-1.5 py-0.5 rounded-md text-[10px] font-semibold', badge.className)}
+                                      >
+                                        {badge.label}
+                                      </span>
+                                    ))}
+                                  </div>
                                 </div>
                               </TooltipTrigger>
                               <TooltipContent>
@@ -443,8 +454,18 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                           <div className="flex items-center gap-3">
                             <img src={donation.user_avatar_url} alt="avatar" className="w-10 h-10 rounded-full shrink-0 border border-white shadow-sm" />
                             <div>
-                              <div className="font-bold text-gray-900">{donation.user_name}</div>
-                              <div className="text-xs text-gray-500">{formatDateTime(donation.created_at).date} {formatDateTime(donation.created_at).time}</div>
+                              <div className="flex items-center gap-1.5 flex-wrap">
+                                <span className="font-bold text-gray-900 dark:text-zinc-100">{donation.user_name}</span>
+                                {getDonorBadges(donation.amount, Boolean(donation.user_message)).map((badge) => (
+                                  <span
+                                    key={badge.id}
+                                    className={cn('px-1.5 py-0.5 rounded-md text-[10px] font-semibold', badge.className)}
+                                  >
+                                    {badge.label}
+                                  </span>
+                                ))}
+                              </div>
+                              <div className="text-xs text-gray-500 dark:text-zinc-400">{formatDateTime(donation.created_at).date} {formatDateTime(donation.created_at).time}</div>
                             </div>
                           </div>
                           <div className="text-right">

@@ -48,7 +48,7 @@ export function DonationSection({ config, onSubmitSuccess }: DonationSectionProp
 
             {/* Mobile: Collapsible Creator Info & Reasons */}
             <div className="flex flex-col gap-3 md:hidden max-w-md mx-auto w-full">
-                <div className="rounded-2xl bg-white/75 backdrop-blur-xl border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.03)] overflow-hidden">
+                <div className="rounded-2xl bg-white/75 dark:bg-zinc-900/75 backdrop-blur-xl border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.03)] overflow-hidden">
                     <button
                         type="button"
                         onClick={() => setMobileCreatorOpen((prev) => !prev)}
@@ -86,7 +86,7 @@ export function DonationSection({ config, onSubmitSuccess }: DonationSectionProp
                 </div>
 
                 {config.reasons_items.length > 0 && (
-                    <div className="rounded-2xl bg-white/75 backdrop-blur-xl border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.03)] overflow-hidden">
+                    <div className="rounded-2xl bg-white/75 dark:bg-zinc-900/75 backdrop-blur-xl border border-white/40 dark:border-zinc-800/80 shadow-[0_4px_20px_rgb(0,0,0,0.03)] overflow-hidden">
                         <button
                             type="button"
                             onClick={() => setMobileReasonsOpen((prev) => !prev)}
@@ -148,7 +148,7 @@ export function DonationSection({ config, onSubmitSuccess }: DonationSectionProp
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.3 }}
-                    className="bg-white/60 backdrop-blur-xl rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/20"
+                    className="bg-white/60 dark:bg-zinc-900/75 backdrop-blur-xl rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/20 dark:border-zinc-800/80"
                 >
                     <h3 className="font-bold text-lg mb-4 text-gray-900 tracking-tight">{config.reasons_title}</h3>
                     <ul className="space-y-3 text-sm text-gray-600">

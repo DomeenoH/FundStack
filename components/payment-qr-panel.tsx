@@ -43,8 +43,8 @@ export function PaymentQrPanel({
       className={cn(
         'flex flex-col justify-center items-center relative overflow-hidden',
         compact
-          ? 'rounded-2xl bg-gray-50/90 border border-gray-200/70 p-4'
-          : 'flex-1 bg-gray-50/80 border-t border-gray-100 p-8',
+          ? 'rounded-2xl bg-gray-50/90 dark:bg-zinc-800/80 border border-gray-200/70 dark:border-zinc-700/80 p-4'
+          : 'flex-1 bg-gray-50/80 dark:bg-zinc-900/60 border-t border-gray-100 dark:border-zinc-800 p-8',
         className
       )}
     >
