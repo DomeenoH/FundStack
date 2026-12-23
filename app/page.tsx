@@ -89,27 +89,27 @@ export default function DonationPage() {
 
   return (
     <div className="min-h-screen bg-stone-50/50">
-      <main className="container mx-auto px-4 py-12">
+      <main className="container mx-auto px-4 py-5 md:py-12">
         {/* Hero Section */}
-        <section className="text-center space-y-6 mb-12">
+        <section className="text-center space-y-2 md:space-y-6 mb-5 md:mb-12">
           {config.site_hero_emoji_visible !== false && (
             <div className="inline-block animate-bounce-slow">
               {config.site_hero_content_type === 'image' && config.site_hero_content ? (
                 <img
                   src={config.site_hero_content}
                   alt="Hero Decoration"
-                  className="w-16 h-16 object-contain"
+                  className="w-11 h-11 md:w-16 md:h-16 object-contain"
                 />
               ) : (
-                <span className="text-6xl filter drop-shadow-lg">
+                <span className="text-4xl md:text-6xl filter drop-shadow-lg">
                   {heroEmoji}
                 </span>
               )}
             </div>
           )}
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">{config.site_heading}</h1>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <div className="space-y-1.5 md:space-y-4">
+            <h1 className="text-2xl md:text-5xl font-bold mb-1 md:mb-4">{config.site_heading}</h1>
+            <p className="text-sm md:text-lg text-gray-600 max-w-2xl mx-auto">
               {displaySubtitle}
             </p>
           </div>
@@ -131,9 +131,9 @@ export default function DonationPage() {
 
         <DonationSection config={config} onSubmitSuccess={handleSubmitSuccess} />
 
-        <div className="max-w-6xl mx-auto bg-white/60 backdrop-blur-xl rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/20">
-          <div className="mb-6">
-            <h2 className="text-2xl font-bold text-gray-900 tracking-tight">{config.list_home_title}</h2>
+        <div className="max-w-6xl mx-auto bg-white/60 backdrop-blur-xl rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/20">
+          <div className="mb-4 md:mb-6">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 tracking-tight">{config.list_home_title}</h2>
             {config.list_home_subtitle && (
               <p className="text-gray-500 mt-1">{config.list_home_subtitle}</p>
             )}

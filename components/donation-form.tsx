@@ -40,9 +40,10 @@ interface DonationFormProps {
   config: SiteConfig;
   onPaymentMethodChange?: (method: string) => void;
   onSubmitSuccess?: () => void;
+  mobilePaymentSlot?: React.ReactNode;
 }
 
-export default function DonationForm({ config, onPaymentMethodChange, onSubmitSuccess }: DonationFormProps) {
+export default function DonationForm({ config, onPaymentMethodChange, onSubmitSuccess, mobilePaymentSlot }: DonationFormProps) {
   const [success, setSuccess] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [showCaptcha, setShowCaptcha] = useState(false);
@@ -153,16 +154,16 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
 
   return (
     <>
-      <Card className="w-full max-w-md mx-auto p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-white/20 bg-white/80 backdrop-blur-xl rounded-3xl">
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold mb-2 text-gray-900 tracking-tight">{config.form_title}</h2>
-          <p className="text-sm text-gray-500 leading-relaxed">
+      <Card className="w-full max-w-md mx-auto p-5 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border-white/20 bg-white/80 backdrop-blur-xl rounded-3xl">
+        <div className="mb-4 md:mb-8">
+          <h2 className="text-xl md:text-2xl font-bold mb-1 md:mb-2 text-gray-900 tracking-tight">{config.form_title}</h2>
+          <p className="text-xs md:text-sm text-gray-500 leading-relaxed">
             {config.form_description}
           </p>
         </div>
 
         {submitError && (
-          <Alert className="bg-red-50 border-red-200 mb-6 rounded-xl">
+          <Alert className="bg-red-50 border-red-200 mb-4 md:mb-6 rounded-xl">
             <AlertDescription className="text-red-800 font-medium">
               {submitError}
             </AlertDescription>
@@ -170,16 +171,16 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
         )}
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4 md:space-y-6">
 
             {/* Payment Method Selection - Visual Cards */}
             <FormField
               control={form.control}
               name="payment_method"
               render={({ field }) => (
-                <FormItem className="space-y-3">
+                <FormItem className="space-y-2 md:space-y-3">
                   <FormLabel className="text-sm font-medium text-gray-700">选择支付方式</FormLabel>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-2 gap-2.5 md:gap-4">
                     {availablePaymentMethods.map((method) => (
                       <button
                         key={method.value}
@@ -190,13 +191,13 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                           // onPaymentMethodChange handled by useEffect
                         }}
                         className={cn(
-                          "cursor-pointer relative flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all duration-200 hover:bg-gray-50 group",
+                          "cursor-pointer relative flex flex-row md:flex-col items-center justify-center gap-2 md:gap-0 px-3 py-2.5 md:p-4 rounded-2xl border-2 transition-all duration-200 hover:bg-gray-50 group",
                           field.value === method.value
                             ? "border-blue-500 bg-blue-50/50"
                             : "border-transparent bg-gray-50"
                         )}
                       >
-                        <div className="w-10 h-10 mb-3 relative flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <div className="w-6 h-6 md:w-10 md:h-10 md:mb-3 shrink-0 relative flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                           {/* Visual Icons */}
                           {method.value === 'alipay' && (
                             <svg viewBox="0 0 1024 1024" className="w-full h-full" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -227,7 +228,7 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                           {method.label}
                         </span>
                         {field.value === method.value && (
-                          <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-blue-500 flex items-center justify-center">
+                          <div className="hidden md:flex absolute top-2 right-2 w-5 h-5 rounded-full bg-blue-500 items-center justify-center">
                             <Check className="w-3 h-3 text-white" />
                           </div>
                         )}
@@ -239,7 +240,13 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
               )}
             />
 
-            <div className="space-y-4">
+            {mobilePaymentSlot && (
+              <div className="md:hidden">
+                {mobilePaymentSlot}
+              </div>
+            )}
+
+            <div className="space-y-3.5 md:space-y-4">
               <FormField
                 control={form.control}
                 name="user_name"
@@ -297,8 +304,9 @@ export default function DonationForm({ config, onPaymentMethodChange, onSubmitSu
                           max={config.form_amount_max}
                           step="0.01"
                           {...field}
-                          onChange={e => field.onChange(e.target.valueAsNumber)}
-                          className="h-12 pl-8 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all font-medium"
+                          value={Number.isNaN(field.value) ? '' : field.value}
+                          onChange={e => field.onChange(e.target.value === '' ? '' : e.target.valueAsNumber)}
+                          className="h-11 md:h-12 pl-8 rounded-xl bg-gray-50 border-transparent focus:bg-white focus:border-blue-500/20 transition-all font-medium"
                         />
                       </div>
                     </FormControl>

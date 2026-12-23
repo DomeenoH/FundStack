@@ -224,15 +224,15 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
           )}
 
           {stats && (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
               >
-                <div className="p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">投喂人数</p>
-                  <p className="text-3xl font-bold text-gray-900 tracking-tight">{stats.total_donors}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">{stats.total_donors}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -240,9 +240,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
               >
-                <div className="p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">已提交金额</p>
-                  <p className="text-3xl font-bold text-gray-900 tracking-tight">¥{formatAmount(stats.total_amount)}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">¥{formatAmount(stats.total_amount)}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -250,9 +250,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                <div className="p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">已确认</p>
-                  <p className="text-3xl font-bold text-green-600 tracking-tight">¥{formatAmount(stats.confirmed_amount)}</p>
+                  <p className="text-2xl md:text-3xl font-bold text-green-600 tracking-tight">¥{formatAmount(stats.confirmed_amount)}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -260,9 +260,9 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
               >
-                <div className="p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
+                <div className="p-4 md:p-6 rounded-2xl bg-white/60 backdrop-blur-md border border-white/40 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300">
                   <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">平均投喂</p>
-                  <p className="text-3xl font-bold text-blue-600 tracking-tight">
+                  <p className="text-2xl md:text-3xl font-bold text-blue-600 tracking-tight">
                     ¥{formatAmount(stats.average_donation || 0)}
                   </p>
                 </div>
