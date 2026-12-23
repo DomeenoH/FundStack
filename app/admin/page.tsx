@@ -314,13 +314,13 @@ export default function AdminPage() {
 
   return (
     <TooltipProvider>
-      <main className="min-h-screen bg-slate-50/50">
+      <main className="min-h-screen bg-slate-50/50 dark:bg-zinc-950">
         {/* Header */}
-        <header className="bg-white border-b sticky top-0 z-20 px-6 py-4 shadow-sm">
+        <header className="bg-white dark:bg-zinc-900 border-b border-gray-200 dark:border-zinc-800 sticky top-0 z-20 px-6 py-4 shadow-sm">
           <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">投喂管理仪表板</h1>
-              <p className="text-sm text-gray-500 mt-1">管理所有的投喂记录和站点配置</p>
+              <h1 className="text-2xl font-bold text-gray-900 dark:text-zinc-100">投喂管理仪表板</h1>
+              <p className="text-sm text-gray-500 dark:text-zinc-400 mt-1">管理所有的投喂记录和站点配置</p>
             </div>
             <div className="flex gap-3">
               <Button
@@ -333,7 +333,7 @@ export default function AdminPage() {
               <Button
                 variant="outline"
                 onClick={handleLogout}
-                className="text-gray-600"
+                className="text-gray-600 dark:text-zinc-200 dark:border-zinc-700"
               >
                 <LogOut className="mr-2 h-4 w-4" />
                 退出
@@ -345,40 +345,40 @@ export default function AdminPage() {
         <div className="max-w-7xl mx-auto p-6 space-y-6">
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <Card className="p-4 flex items-center gap-4 shadow-sm border-blue-100 bg-blue-50/50">
-              <div className="p-3 bg-blue-100 rounded-full text-blue-600">
+            <Card className="p-4 flex items-center gap-4 shadow-sm border-blue-100 dark:border-blue-900/60 bg-blue-50/50 dark:bg-blue-950/40">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/60 rounded-full text-blue-600 dark:text-blue-300">
                 <Wallet className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-medium text-blue-600/80">总收入 (已确认)</p>
-                <p className="text-2xl font-bold text-blue-700">¥{stats.totalAmount.toFixed(2)}</p>
+                <p className="text-sm font-medium text-blue-600/80 dark:text-blue-300">总收入 (已确认)</p>
+                <p className="text-2xl font-bold text-blue-700 dark:text-blue-100">¥{stats.totalAmount.toFixed(2)}</p>
               </div>
             </Card>
-            <Card className="p-4 flex items-center gap-4 shadow-sm">
-              <div className="p-3 bg-orange-100 rounded-full text-orange-600">
+            <Card className="p-4 flex items-center gap-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="p-3 bg-orange-100 dark:bg-orange-500/20 rounded-full text-orange-600 dark:text-orange-300">
                 <Clock className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-500">待处理</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.pending}</p>
+                <p className="text-sm font-medium text-gray-500 dark:text-zinc-400">待处理</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-zinc-100">{stats.pending}</p>
               </div>
             </Card>
-            <Card className="p-4 flex items-center gap-4 shadow-sm">
-              <div className="p-3 bg-green-100 rounded-full text-green-600">
+            <Card className="p-4 flex items-center gap-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="p-3 bg-green-100 dark:bg-emerald-500/20 rounded-full text-green-600 dark:text-emerald-300">
                 <Check className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-500">已确认</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.confirmed}</p>
+                <p className="text-sm font-medium text-gray-500 dark:text-zinc-400">已确认</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-zinc-100">{stats.confirmed}</p>
               </div>
             </Card>
-            <Card className="p-4 flex items-center gap-4 shadow-sm">
-              <div className="p-3 bg-gray-100 rounded-full text-gray-600">
+            <Card className="p-4 flex items-center gap-4 shadow-sm dark:bg-zinc-900 dark:border-zinc-800">
+              <div className="p-3 bg-gray-100 dark:bg-zinc-800 rounded-full text-gray-600 dark:text-zinc-300">
                 <Users className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-medium text-gray-500">总记录</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+                <p className="text-sm font-medium text-gray-500 dark:text-zinc-400">总记录</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-zinc-100">{stats.total}</p>
               </div>
             </Card>
           </div>
@@ -397,8 +397,8 @@ export default function AdminPage() {
             </Alert>
           )}
 
-          <Card className="shadow-sm border-gray-200 overflow-hidden">
-            <div className="p-4 border-b bg-gray-50/50 flex flex-col sm:flex-row justify-between gap-4 items-center">
+          <Card className="shadow-sm border-gray-200 dark:border-zinc-800 dark:bg-zinc-900 overflow-hidden">
+            <div className="p-4 border-b border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-900/90 flex flex-col sm:flex-row justify-between gap-4 items-center">
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <div className="relative w-full sm:w-64">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
@@ -407,15 +407,15 @@ export default function AdminPage() {
                     placeholder="搜索..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-9 bg-white"
+                    className="pl-9 bg-white dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-100"
                   />
                 </div>
-                <div className="flex bg-gray-100 p-1 rounded-lg">
+                <div className="flex bg-gray-100 dark:bg-zinc-800 p-1 rounded-lg">
                   <button
                     onClick={() => setFilterStatus('pending')}
                     className={cn(
                       "px-3 py-1.5 text-sm font-medium rounded-md transition-all",
-                      filterStatus === 'pending' ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                      filterStatus === 'pending' ? "bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-200"
                     )}
                   >
                     待处理
@@ -424,7 +424,7 @@ export default function AdminPage() {
                     onClick={() => setFilterStatus('confirmed')}
                     className={cn(
                       "px-3 py-1.5 text-sm font-medium rounded-md transition-all",
-                      filterStatus === 'confirmed' ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                      filterStatus === 'confirmed' ? "bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-200"
                     )}
                   >
                     已确认
@@ -433,7 +433,7 @@ export default function AdminPage() {
                     onClick={() => setFilterStatus('all')}
                     className={cn(
                       "px-3 py-1.5 text-sm font-medium rounded-md transition-all",
-                      filterStatus === 'all' ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                      filterStatus === 'all' ? "bg-white dark:bg-zinc-700 text-gray-900 dark:text-white shadow-sm" : "text-gray-500 dark:text-zinc-400 hover:text-gray-700 dark:hover:text-zinc-200"
                     )}
                   >
                     全部
@@ -468,7 +468,7 @@ export default function AdminPage() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
-                <thead className="bg-gray-50 text-gray-500 font-medium border-b">
+                <thead className="bg-gray-50 dark:bg-zinc-800/80 text-gray-500 dark:text-zinc-300 font-medium border-b border-gray-200 dark:border-zinc-800">
                   <tr>
                     <th className="px-4 py-3 w-12">
                       <Checkbox
@@ -484,19 +484,19 @@ export default function AdminPage() {
                     <th className="px-6 py-3 text-right">操作</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
                   {filteredAndSearchedDonations.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                      <td colSpan={7} className="px-6 py-12 text-center text-gray-500 dark:text-zinc-400">
                         <div className="flex flex-col items-center gap-2">
-                          <Search className="w-8 h-8 text-gray-300" />
+                          <Search className="w-8 h-8 text-gray-300 dark:text-zinc-600" />
                           <p>{searchQuery ? '未找到匹配的记录' : '暂无投喂记录'}</p>
                         </div>
                       </td>
                     </tr>
                   ) : (
                     filteredAndSearchedDonations.map(donation => (
-                      <tr key={donation.id} className="hover:bg-gray-50/50 transition-colors">
+                      <tr key={donation.id} className="hover:bg-gray-50/50 dark:hover:bg-zinc-800/50 transition-colors">
                         <td className="px-4 py-4">
                           <Checkbox
                             checked={selectedIds.includes(donation.id)}
@@ -504,28 +504,28 @@ export default function AdminPage() {
                           />
                         </td>
                         <td className="px-6 py-4">
-                          <img src={getUserAvatarUrl(donation.user_email, 40)} alt="avatar" className="w-10 h-10 rounded-full border border-gray-100 shadow-sm object-cover aspect-square" />
+                          <img src={getUserAvatarUrl(donation.user_email, 40)} alt="avatar" className="w-10 h-10 rounded-full border border-gray-100 dark:border-zinc-700 shadow-sm object-cover aspect-square" />
                         </td>
                         <td className="px-6 py-4">
-                          <div className="font-semibold text-gray-900">{donation.user_name}</div>
-                          <div className="text-xs text-gray-500 flex items-center gap-1 mt-0.5">
+                          <div className="font-semibold text-gray-900 dark:text-zinc-100">{donation.user_name}</div>
+                          <div className="text-xs text-gray-500 dark:text-zinc-400 flex items-center gap-1 mt-0.5">
                             {donation.user_email || '无邮箱'}
-                            <span className="w-1 h-1 rounded-full bg-gray-300 mx-1" />
+                            <span className="w-1 h-1 rounded-full bg-gray-300 dark:bg-zinc-600 mx-1" />
                             {getPaymentMethodShortLabel(donation.payment_method)}
                           </div>
-                          <div className="text-xs text-gray-400 mt-0.5">
+                          <div className="text-xs text-gray-400 dark:text-zinc-500 mt-0.5">
                             {new Date(donation.created_at).toLocaleString('zh-CN')}
                           </div>
                         </td>
                         <td className="px-6 py-4">
-                          <span className="font-bold text-gray-900">¥{donation.amount.toFixed(2)}</span>
+                          <span className="font-bold text-gray-900 dark:text-zinc-100">¥{donation.amount.toFixed(2)}</span>
                         </td>
                         <td className="px-6 py-4 max-w-xs">
                           <div className="flex flex-col gap-2">
                             {donation.user_message ? (
                               <Tooltip>
                                 <TooltipTrigger asChild>
-                                  <div className="text-gray-700 truncate cursor-help border-l-2 border-gray-200 pl-2 text-xs">
+                                  <div className="text-gray-700 dark:text-zinc-200 truncate cursor-help border-l-2 border-gray-200 dark:border-zinc-700 pl-2 text-xs">
                                     {donation.user_message}
                                   </div>
                                 </TooltipTrigger>
@@ -534,11 +534,11 @@ export default function AdminPage() {
                                 </TooltipContent>
                               </Tooltip>
                             ) : (
-                              <span className="text-gray-400 text-xs italic">无留言</span>
+                              <span className="text-gray-400 dark:text-zinc-500 text-xs italic">无留言</span>
                             )}
 
                             {donation.reply_content && (
-                              <div className="flex items-start gap-1.5 text-blue-600 text-xs bg-blue-50 p-2 rounded-md">
+                              <div className="flex items-start gap-1.5 text-blue-600 dark:text-blue-300 text-xs bg-blue-50 dark:bg-blue-950/50 p-2 rounded-md">
                                 <Reply className="w-3 h-3 mt-0.5 shrink-0" />
                                 <span className="truncate" title={donation.reply_content}>{donation.reply_content}</span>
                               </div>
@@ -550,9 +550,9 @@ export default function AdminPage() {
                             variant="secondary"
                             className={cn(
                               "font-medium",
-                              donation.status === 'confirmed' && "bg-green-100 text-green-700 hover:bg-green-100",
-                              donation.status === 'rejected' && "bg-red-100 text-red-700 hover:bg-red-100",
-                              donation.status === 'pending' && "bg-yellow-100 text-yellow-700 hover:bg-yellow-100"
+                              donation.status === 'confirmed' && "bg-green-100 text-green-700 hover:bg-green-100 dark:bg-emerald-500/20 dark:text-emerald-300",
+                              donation.status === 'rejected' && "bg-red-100 text-red-700 hover:bg-red-100 dark:bg-red-500/20 dark:text-red-300",
+                              donation.status === 'pending' && "bg-yellow-100 text-yellow-700 hover:bg-yellow-100 dark:bg-amber-500/20 dark:text-amber-300"
                             )}
                           >
                             {donation.status === 'confirmed' ? '已确认' : donation.status === 'rejected' ? '已拒绝' : '待确认'}
@@ -626,7 +626,7 @@ export default function AdminPage() {
 
                             {filterStatus === 'all' ? (
                               <select
-                                className="h-8 rounded-md border border-gray-200 text-xs px-2 bg-white"
+                                className="h-8 rounded-md border border-gray-200 dark:border-zinc-700 text-xs px-2 bg-white dark:bg-zinc-800 text-gray-900 dark:text-zinc-100"
                                 value={donation.status}
                                 disabled={actioningId === donation.id}
                                 onChange={(e) =>

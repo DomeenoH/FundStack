@@ -271,7 +271,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
             </div>
           )}
 
-          <div className="overflow-hidden rounded-3xl border border-white/40 dark:border-zinc-800/80 bg-white/40 dark:bg-zinc-900/60 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
+          <div className="overflow-hidden rounded-3xl border border-white/40 dark:border-zinc-800 bg-white/40 dark:bg-zinc-900/95 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.04)]">
             {/* Desktop View: Table */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-base">
@@ -360,7 +360,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                               <td className="px-8 py-5 text-right font-bold text-gray-900 dark:text-zinc-100 whitespace-nowrap">
                                 ¥{formatAmount(donation.amount)}
                               </td>
-                              <td className="px-8 py-5 text-gray-400 dark:text-zinc-500 text-sm font-medium">
+                              <td className="px-8 py-5 text-gray-500 dark:text-zinc-300 text-sm font-medium">
                                 <div className="flex flex-col">
                                   <span>{formatDateTime(donation.created_at).date}</span>
                                   <span>{formatDateTime(donation.created_at).time}</span>
@@ -403,7 +403,7 @@ const DonationList = forwardRef<DonationListRef, { limit?: number; merge?: boole
                                   </span>
                                 </div>
                               </td>
-                              <td className="px-8 py-5 text-gray-400 text-sm font-medium">
+                              <td className="px-8 py-5 text-gray-500 dark:text-zinc-300 text-sm font-medium">
                                 <div className="flex flex-col">
                                   <span>{formatDateTime(donation.created_at).date}</span>
                                   <span>{formatDateTime(donation.created_at).time}</span>

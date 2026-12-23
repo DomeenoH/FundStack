@@ -143,11 +143,11 @@ export function AnalyticsDashboard() {
 
   return (
     <div className="space-y-6">
-      <Card className="border-slate-200 bg-white/90 p-4 shadow-sm">
+      <Card className="border-slate-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-sm font-semibold text-slate-700">统计范围</p>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm font-semibold text-slate-700 dark:text-zinc-200">统计范围</p>
+            <p className="text-sm text-slate-500 dark:text-zinc-400">
               汇总卡片、支付方式、榜单和趋势图都会按这个范围一起刷新
             </p>
           </div>
@@ -155,7 +155,7 @@ export function AnalyticsDashboard() {
             value={selectedRange}
             onValueChange={(value) => setSelectedRange(value as AnalyticsRangeKey)}
           >
-            <TabsList className="h-auto flex-wrap justify-start gap-2 bg-slate-100/80 p-1">
+            <TabsList className="h-auto flex-wrap justify-start gap-2 bg-slate-100/80 dark:bg-zinc-800 p-1">
               {RANGE_OPTIONS.map((option) => (
                 <TabsTrigger
                   key={option.value}
@@ -176,12 +176,12 @@ export function AnalyticsDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0 }}
         >
-          <Card className="border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100/50 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+          <Card className="border-blue-200 dark:border-blue-900/60 bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950/60 dark:to-zinc-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-blue-700">投喂小伙伴</p>
-                <p className="text-xs text-blue-500">{analytics.range.label}</p>
-                <p className="text-3xl font-bold text-blue-900">{analytics.summary.total_donors}</p>
+                <p className="text-sm font-medium text-blue-700 dark:text-blue-300">投喂小伙伴</p>
+                <p className="text-xs text-blue-500 dark:text-blue-400/80">{analytics.range.label}</p>
+                <p className="text-3xl font-bold text-blue-900 dark:text-blue-100">{analytics.summary.total_donors}</p>
               </div>
               <Users className="h-10 w-10 text-blue-500 opacity-30" />
             </div>
@@ -193,12 +193,12 @@ export function AnalyticsDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <Card className="border-green-200 bg-gradient-to-br from-green-50 to-green-100/50 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+          <Card className="border-green-200 dark:border-emerald-900/60 bg-gradient-to-br from-green-50 to-green-100/50 dark:from-emerald-950/60 dark:to-zinc-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-green-700">已提交金额</p>
-                <p className="text-xs text-green-500">{analytics.range.label}</p>
-                <p className="text-3xl font-bold text-green-900">
+                <p className="text-sm font-medium text-green-700 dark:text-emerald-300">已提交金额</p>
+                <p className="text-xs text-green-500 dark:text-emerald-400/80">{analytics.range.label}</p>
+                <p className="text-3xl font-bold text-green-900 dark:text-emerald-100">
                   ¥{analytics.summary.total_amount.toFixed(2)}
                 </p>
               </div>
@@ -212,12 +212,12 @@ export function AnalyticsDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
         >
-          <Card className="border-purple-200 bg-gradient-to-br from-purple-50 to-purple-100/50 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+          <Card className="border-purple-200 dark:border-purple-900/60 bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950/60 dark:to-zinc-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-purple-700">已确认</p>
-                <p className="text-xs text-purple-500">{analytics.range.label}</p>
-                <p className="text-3xl font-bold text-purple-900">
+                <p className="text-sm font-medium text-purple-700 dark:text-purple-300">已确认</p>
+                <p className="text-xs text-purple-500 dark:text-purple-400/80">{analytics.range.label}</p>
+                <p className="text-3xl font-bold text-purple-900 dark:text-purple-100">
                   ¥{analytics.summary.confirmed_amount.toFixed(2)}
                 </p>
               </div>
@@ -231,12 +231,12 @@ export function AnalyticsDashboard() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
         >
-          <Card className="border-orange-200 bg-gradient-to-br from-orange-50 to-orange-100/50 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
+          <Card className="border-orange-200 dark:border-amber-900/60 bg-gradient-to-br from-orange-50 to-orange-100/50 dark:from-amber-950/60 dark:to-zinc-900 p-6 shadow-md transition-all duration-300 hover:scale-[1.02] hover:shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-orange-700">平均投喂</p>
-                <p className="text-xs text-orange-500">{analytics.range.label}</p>
-                <p className="text-3xl font-bold text-orange-900">
+                <p className="text-sm font-medium text-orange-700 dark:text-amber-300">平均投喂</p>
+                <p className="text-xs text-orange-500 dark:text-amber-400/80">{analytics.range.label}</p>
+                <p className="text-3xl font-bold text-orange-900 dark:text-amber-100">
                   ¥{analytics.summary.average_donation.toFixed(2)}
                 </p>
               </div>
@@ -387,11 +387,11 @@ export function AnalyticsDashboard() {
                           className="h-3 w-3 shrink-0 rounded-full"
                           style={{ backgroundColor: item.color }}
                         />
-                        <span className="font-medium text-gray-700">{item.name}</span>
+                        <span className="font-medium text-gray-700 dark:text-zinc-200">{item.name}</span>
                       </div>
                       <div className="text-right">
-                        <span className="block font-bold text-gray-900">¥{item.value.toFixed(0)}</span>
-                        <span className="text-xs text-gray-500">{item.count} 笔</span>
+                        <span className="block font-bold text-gray-900 dark:text-zinc-100">¥{item.value.toFixed(0)}</span>
+                        <span className="text-xs text-gray-500 dark:text-zinc-400">{item.count} 笔</span>
                       </div>
                     </div>
                   ))
@@ -417,7 +417,7 @@ export function AnalyticsDashboard() {
                 .map((donor, idx) => (
                   <div
                     key={idx}
-                    className="mx-[-0.5rem] flex items-center justify-between rounded border-b px-2 pb-3 transition-colors hover:bg-gray-50"
+                    className="mx-[-0.5rem] flex items-center justify-between rounded border-b border-gray-100 dark:border-zinc-800 px-2 pb-3 transition-colors hover:bg-gray-50 dark:hover:bg-zinc-800/60"
                   >
                     <div className="flex items-center gap-3">
                       <span
@@ -428,19 +428,19 @@ export function AnalyticsDashboard() {
                               ? 'bg-gradient-to-br from-gray-300 to-gray-400 text-gray-800'
                               : idx === 2
                                 ? 'bg-gradient-to-br from-orange-300 to-orange-400 text-orange-900'
-                                : 'bg-gray-100 text-gray-600'
+                                : 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300'
                         }`}
                       >
                         {idx + 1}
                       </span>
                       <div>
-                        <p className="font-medium">{donor.name}</p>
-                        <p className="text-xs text-gray-500">
+                        <p className="font-medium text-gray-900 dark:text-zinc-100">{donor.name}</p>
+                        <p className="text-xs text-gray-500 dark:text-zinc-400">
                           最近: {new Date(donor.date).toLocaleDateString('zh-CN')}
                         </p>
                       </div>
                     </div>
-                    <p className="text-lg font-bold text-blue-600">¥{donor.amount.toFixed(2)}</p>
+                    <p className="text-lg font-bold text-blue-600 dark:text-blue-400">¥{donor.amount.toFixed(2)}</p>
                   </div>
                 ))
             ) : (
@@ -455,17 +455,17 @@ export function AnalyticsDashboard() {
             <p className="text-sm text-gray-500">这里展示当前所选范围内的已确认投喂</p>
           </div>
           <div className="space-y-4">
-            <div className="rounded-lg border border-blue-200 bg-gradient-to-br from-blue-50 to-blue-100 p-5">
-              <p className="mb-2 text-sm font-medium text-blue-700">
+            <div className="rounded-lg border border-blue-200 dark:border-blue-900/60 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/60 dark:to-zinc-900 p-5">
+              <p className="mb-2 text-sm font-medium text-blue-700 dark:text-blue-300">
                 {analytics.recent_trends.selected_range.label}
               </p>
               <div className="flex items-end gap-2">
-                <p className="text-4xl font-bold text-blue-900">
+                <p className="text-4xl font-bold text-blue-900 dark:text-blue-100">
                   {analytics.recent_trends.selected_range.count}
                 </p>
-                <p className="mb-2 text-sm font-medium text-blue-600">笔投喂</p>
+                <p className="mb-2 text-sm font-medium text-blue-600 dark:text-blue-300">笔投喂</p>
               </div>
-              <p className="mt-3 text-sm font-semibold text-blue-800">
+              <p className="mt-3 text-sm font-semibold text-blue-800 dark:text-blue-200">
                 共计 ¥{analytics.recent_trends.selected_range.total.toFixed(2)}
               </p>
             </div>

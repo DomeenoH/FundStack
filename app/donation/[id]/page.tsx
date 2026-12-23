@@ -99,7 +99,7 @@ export default function DonationDetailPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-stone-50 flex items-center justify-center">
+            <div className="min-h-screen bg-stone-50 dark:bg-zinc-950 flex items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin text-gray-400" />
             </div>
         );
@@ -107,9 +107,9 @@ export default function DonationDetailPage() {
 
     if (error || !donation) {
         return (
-            <div className="min-h-screen bg-stone-50 p-8 flex flex-col items-center justify-center">
+            <div className="min-h-screen bg-stone-50 dark:bg-zinc-950 p-8 flex flex-col items-center justify-center">
                 <p className="text-red-500 mb-4">{error || '找不到该投喂信息'}</p>
-                <Link href="/list" className="text-blue-600 hover:underline">
+                <Link href="/list" className="text-blue-600 dark:text-blue-400 hover:underline">
                     返回投喂墙
                 </Link>
             </div>
@@ -117,7 +117,7 @@ export default function DonationDetailPage() {
     }
 
     return (
-        <main className="min-h-screen bg-stone-50/50 py-12 px-4">
+        <main className="min-h-screen bg-stone-50/50 dark:bg-zinc-950 py-12 px-4">
             <div className="max-w-2xl mx-auto">
                 <Link href="/list" className="inline-flex items-center gap-2 text-gray-500 hover:text-gray-900 mb-8 transition-colors">
                     <ArrowLeft className="w-4 h-4" />
